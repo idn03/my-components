@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-
+import { ChevronsRight } from 'lucide-react-native/icons';
 import { AppText, PressableText } from '../components';
 
 export const HomeScreen = () => {
@@ -24,13 +24,17 @@ export const HomeScreen = () => {
         <AppText className="self-end text-right">
           A personal collection of reusable React Native components to reuse in future projects.
         </AppText>
-        <PressableText
-          isDisabled={isLoading}
+        <Pressable
+          disabled={isLoading}
           onPress={onGoToComponentList}
-          className="text-right font-nunito-bold"
+          className="flex-row flex-nowrap self-end items-center gap-1"
+          accessibilityRole="button"
         >
-          Get Started
-        </PressableText>
+          <AppText variant="content" className="font-nunito-bold">
+            Get Started
+          </AppText>
+          <ChevronsRight size={16} />
+        </Pressable>
       </View>
     </View>
   );
