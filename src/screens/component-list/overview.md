@@ -10,3 +10,5 @@ The Component List screen is a catalog of reusable UI components in the app. Use
 - Bottom Tab
 - Multible Drawer
 - Floating Navigator
+- Toast Message
+- AutoScroll Text
