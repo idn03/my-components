@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { View, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ChevronsRight } from 'lucide-react-native/icons';
-import { AppText } from '../shared-components';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import { AppText } from '@/src/shared-components';
 
 export const HomeScreen = () => {
   const router = useRouter();
@@ -16,25 +17,29 @@ export const HomeScreen = () => {
 
   return (
     <View className="flex-1 gap-5 bg-white px-5 pt-14">
-      <View>
+      <Animated.View entering={FadeInDown.duration(650).springify()}>
         <AppText variant="title">My</AppText>
         <AppText variant="title">Components</AppText>
-      </View>
+      </Animated.View>
       <View className="gap-2">
-        <AppText className="self-end text-right">
+        <Animated.View entering={FadeInDown.duration(500).delay(350)}>
+          <AppText className="self-end text-right">
           A personal collection of reusable React Native components to reuse in future projects.
-        </AppText>
-        <Pressable
-          disabled={isLoading}
-          onPress={onGoToComponentList}
-          className="flex-row flex-nowrap self-end items-center gap-1"
-          accessibilityRole="button"
-        >
-          <AppText variant="content" className="font-nunito-bold">
-            Get Started
           </AppText>
-          <ChevronsRight size={16} />
-        </Pressable>
+        </Animated.View>
+        <Animated.View entering={FadeInDown.duration(500).delay(500)}>
+          <Pressable
+            disabled={isLoading}
+            onPress={onGoToComponentList}
+            className="flex-row flex-nowrap self-end items-center gap-1"
+            accessibilityRole="button"
+          >
+            <AppText variant="content" className="font-nunito-bold">
+              Get Started
+            </AppText>
+            <ChevronsRight size={16} />
+          </Pressable>
+        </Animated.View>
       </View>
     </View>
   );

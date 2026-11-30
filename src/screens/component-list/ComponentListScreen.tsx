@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { AppText } from '../shared-components';
+import { AppText } from '@/src/shared-components';
 
 export const ComponentListScreen = () => {
   return (
