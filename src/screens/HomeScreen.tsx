@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { View, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ChevronsRight } from 'lucide-react-native/icons';
-import { AppText, PressableText } from '../components';
+import { AppText } from '../components';
 
 export const HomeScreen = () => {
   const router = useRouter();
