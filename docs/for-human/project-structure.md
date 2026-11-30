@@ -20,8 +20,7 @@ my-components/
 │   │   └── button/
 │   │       └── ButtonScreen.tsx
 │   └── components/
-│       └── button/
-│           └── Button.tsx               # Reusable component implementation
+│       └── Button.tsx               # Reusable component implementation
 ├── assets/
 └── docs/
     └── for-human/
