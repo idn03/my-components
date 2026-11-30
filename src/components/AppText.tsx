@@ -4,7 +4,7 @@ import { Text } from 'react-native';
 type AppTextVariant = 'title' | 'subtitle' | 'content' | 'caption';
 
 export interface AppTextProps {
-  variant: AppTextVariant;
+  variant?: AppTextVariant;
   children: React.ReactNode;
   className?: string;
 }

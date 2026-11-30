@@ -1,5 +1,1 @@
-import { View } from 'react-native';
-
-export default function HomeScreen() {
-  return <View className="flex-1 bg-white" />;
-}
+export { HomeScreen as default } from '../src/screens/HomeScreen';
