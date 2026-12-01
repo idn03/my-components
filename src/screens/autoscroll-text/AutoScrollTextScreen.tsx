@@ -1,30 +1,36 @@
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import { Bell } from 'lucide-react-native/icons';
-import { AppHeader, CodePreview, FloatingBackButton, AppText } from '@/src/shared/components';
+import { ComponentScreenLayout } from '@/src/shared/components';
 import { AutoScrollText } from './components/AutoScrollText';
 
-const usageExample = `import { Bell } from 'lucide-react-native/icons';
+const usage = [
+  {
+    description: 'Pass the message as children. A Lucide icon and speed are optional.',
+    code: `import { Bell } from 'lucide-react-native/icons';
 import { AutoScrollText } from './components/AutoScrollText';
 
 <AutoScrollText icon={Bell} speed="normal">
   Hello, how are you today? This message will keep looping.
-</AutoScrollText>`;
-
-const controlledExample = `<AutoScrollText isStopped={isPaused}>
+</AutoScrollText>`,
+  },
+  {
+    description: 'Control the animation from your own state with isStopped.',
+    code: `<AutoScrollText isStopped={isPaused}>
   Your notification message goes here.
-</AutoScrollText>`;
+</AutoScrollText>`,
+  },
+];
 
 const props = [
   {
     name: 'children',
     type: 'string',
-    defaultValue: 'Required',
     description: 'Text to display and scroll.',
   },
   {
     name: 'icon',
     type: 'LucideIcon',
-    defaultValue: 'None',
+    defaultValue: 'undefined',
     description: 'Optional Lucide icon component shown before the text.',
   },
   {
@@ -48,60 +54,17 @@ const dependencies = [
   { name: 'Lucide React Native', version: '1.84.0' },
 ];
 
-export const AutoScrollTextScreen = () => {
-  return (
-    <View className="flex-1 bg-white">
-      <ScrollView
-        className="flex-1"
-        contentContainerClassName="gap-7 px-5 pb-12 pt-5"
-        showsVerticalScrollIndicator={false}
-      >
-        <AppHeader />
-
-        <View className="gap-3">
-          <AppText variant="heading">Preview</AppText>
-          <AutoScrollText icon={Bell}>
-            Hello, how are you today? This short message repeats continuously.
-          </AutoScrollText>
-          <View className="mb-3" />
-        </View>
-
-        <View className="gap-3">
-          <AppText variant="heading">Usage</AppText>
-          <AppText>Pass the message as children. A Lucide icon and speed are optional.</AppText>
-          <CodePreview>{usageExample}</CodePreview>
-          <AppText>You can pause or resume the animation from your own state:</AppText>
-          <CodePreview>{controlledExample}</CodePreview>
-        </View>
-
-        <View className="gap-3">
-          <AppText variant="heading">Props</AppText>
-          {props.map((prop) => (
-            <View key={prop.name} className="gap-1 pb-3">
-              <View className="flex-row flex-wrap items-center gap-x-2">
-                <AppText className="font-nunito-bold">{prop.name}</AppText>
-                <AppText variant="caption" className="text-gray-500">{prop.type}</AppText>
-              </View>
-              <AppText>{prop.description}</AppText>
-              <AppText variant="caption" className="text-gray-500">Default: {prop.defaultValue}</AppText>
-            </View>
-          ))}
-        </View>
-
-        <View className="gap-3">
-          <AppText variant="heading">Dependencies</AppText>
-          {dependencies.map((dependency) => (
-            <View key={dependency.name} className="flex-row items-center justify-between">
-              <AppText>{dependency.name}</AppText>
-              <AppText variant="caption" className="text-gray-500">{dependency.version}</AppText>
-            </View>
-          ))}
-          <AppText variant="caption" className="text-gray-500">
-            Uses the project’s shared AppText for its text styling.
-          </AppText>
-        </View>
-      </ScrollView>
-      <FloatingBackButton />
-    </View>
-  );
-};
+export const AutoScrollTextScreen = () => (
+  <ComponentScreenLayout
+    preview={(
+      <View className="my-3">
+        <AutoScrollText icon={Bell}>
+          Hello, how are you today? This short message repeats continuously.
+        </AutoScrollText>
+      </View>
+    )}
+    usage={usage}
+    props={props}
+    dependencies={dependencies}
+  />
+);
