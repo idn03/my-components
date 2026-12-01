@@ -28,7 +28,7 @@ export const HomeScreen = () => {
   };
 
   return (
-    <View className="flex-1 gap-5 bg-white px-5 pt-14">
+    <View className="flex-1 gap-5 bg-white px-5 pt-10">
       <LoadingState visible={!showContent} />
       {showContent && (
         <>
