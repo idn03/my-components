@@ -31,7 +31,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
   return (
     <View className="gap-1">
-      <View className="flex-row items-center gap-2 rounded-[12px] bg-white px-4 py-3 shadow-sm">
+      <View className="flex-row items-center gap-2 rounded-[16px] bg-white px-6 py-4 shadow-sm">
         <TextInput
           className="flex-1"
           value={query}
