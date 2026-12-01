@@ -50,7 +50,7 @@
   },
   {
     "id": "autoscroll-text",
-    "name": "AutoScroll Text",
+    "name": "Auto-scroll Text",
     "href": "/autoscroll-text",
     "description": "Automatically scrolls long or clipped text to reveal the full message while keeping the layout compact.",
     "keywords": ["text", "scroll", "overflow", "marquee", "long text"]
