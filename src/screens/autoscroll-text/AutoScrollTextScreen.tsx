@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import { Bell } from 'lucide-react-native/icons';
-import { ComponentScreenLayout } from '@/src/shared/components';
+import { AppText, ComponentScreenLayout } from '@/src/shared/components';
 import { AutoScrollText } from './components/AutoScrollText';
 
 const usage = [
@@ -66,5 +66,18 @@ export const AutoScrollTextScreen = () => (
     usage={usage}
     props={props}
     dependencies={dependencies}
+    notes={(
+      <View className="gap-2">
+        <AppText>
+          The text is rendered with the shared AppText component, so its font follows the app’s text style.
+        </AppText>
+        <AppText>
+          Pass a Lucide icon component to the icon prop. The icon stays fixed while the text loops beside it.
+        </AppText>
+        <AppText>
+          AutoScrollText does not pause on touch. Set isStopped from the parent when you need to control the animation.
+        </AppText>
+      </View>
+    )}
   />
 );

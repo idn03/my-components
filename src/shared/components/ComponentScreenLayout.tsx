@@ -28,6 +28,7 @@ export interface ComponentScreenLayoutProps {
   usage: ComponentUsageExample[];
   props: ComponentPropInfo[];
   dependencies: ComponentDependencyInfo[];
+  notes?: ReactNode;
   author?: ReactNode;
 }
 
@@ -36,6 +37,7 @@ export const ComponentScreenLayout: React.FC<ComponentScreenLayoutProps> = ({
   usage,
   props,
   dependencies,
+  notes,
   author,
 }) => (
   <View className="flex-1 bg-white">
@@ -88,6 +90,13 @@ export const ComponentScreenLayout: React.FC<ComponentScreenLayoutProps> = ({
           </View>
         ))}
       </View>
+
+      {notes ? (
+        <View className="gap-3">
+          <AppText variant="heading">Note</AppText>
+          {notes}
+        </View>
+      ) : null}
 
       {author ? (
         <View className="gap-3">
