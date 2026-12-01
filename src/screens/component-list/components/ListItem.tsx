@@ -14,7 +14,7 @@ export const ListItem: React.FC<ListItemProps> = ({ name, href, description }) =
 
   return (
     <Pressable
-      className="gap-2"
+      className="gap-2 ml-4"
       onPress={() => router.push(href as Href)}
       accessibilityRole="button"
       accessibilityLabel={`Open ${name}`}
