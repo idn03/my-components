@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { View, Pressable } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { ChevronsRight } from 'lucide-react-native/icons';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { AppText } from '@/src/shared-components';
@@ -8,6 +8,12 @@ import { AppText } from '@/src/shared-components';
 export const HomeScreen = () => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      setIsLoading(false);
+    }, []),
+  );
 
   const onGoToComponentList = () => {
     if (isLoading) return;
