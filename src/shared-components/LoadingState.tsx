@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import LottieView from 'lottie-react-native';
 import Animated, {
   cancelAnimation,
+  Easing,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
@@ -24,6 +25,7 @@ interface BouncingTextProps {
 }
 
 const lottieSource = require('@/assets/cute-boy-running.json');
+const FADE_DURATION = 250;
 
 const BouncingText: React.FC<BouncingTextProps> = ({ children, delay }) => {
   const translateY = useSharedValue(0);
@@ -60,10 +62,28 @@ export const LoadingState: React.FC<LoadingStateProps> = ({
   message = 'Loading',
   animationSize = 64,
 }) => {
-  if (!visible) return null;
+  const [isMounted, setIsMounted] = useState(visible);
+  const opacity = useSharedValue(visible ? 1 : 0);
+
+  useEffect(() => {
+    if (visible) {
+      setIsMounted(true);
+      opacity.value = withTiming(1, { duration: FADE_DURATION, easing: Easing.out(Easing.quad) });
+      return;
+    }
+
+    opacity.value = withTiming(0, { duration: FADE_DURATION, easing: Easing.in(Easing.quad) });
+    const unmountTimer = setTimeout(() => setIsMounted(false), FADE_DURATION);
+    return () => clearTimeout(unmountTimer);
+  }, [opacity, visible]);
+
+  const fadeStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
+
+  if (!isMounted) return null;
 
   return (
-    <View
+    <Animated.View
+      style={fadeStyle}
       className="absolute bottom-6 left-8 z-50 flex-row items-end gap-2"
       accessible
       accessibilityRole="progressbar"
@@ -81,6 +101,6 @@ export const LoadingState: React.FC<LoadingStateProps> = ({
         <BouncingText delay={200}>.</BouncingText>
         <BouncingText delay={300}>.</BouncingText>
       </View>
-    </View>
+    </Animated.View>
   );
 };
