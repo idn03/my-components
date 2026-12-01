@@ -3,7 +3,7 @@ import { View, Pressable } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { ChevronsRight } from 'lucide-react-native/icons';
 import Animated, { FadeInDown } from 'react-native-reanimated';
-import { AppText, LoadingState } from '@/src/shared-components';
+import { AppText, LoadingState } from '@/src/shared/components';
 
 export const HomeScreen = () => {
   const router = useRouter();

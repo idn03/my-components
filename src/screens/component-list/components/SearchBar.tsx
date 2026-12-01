@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { View, TextInput, Pressable } from 'react-native';
 import { Search } from 'lucide-react-native/icons';
-import { AppText } from '@/src/shared-components';
+import { AppText } from '@/src/shared/components';
 
 interface SearchBarProps {
   input?: string;

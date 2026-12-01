@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { SectionList, View } from 'react-native';
 import Animated, { FadeInLeft } from 'react-native-reanimated';
-import { AppText, FloatingBackButton } from '@/src/shared-components';
+import { AppText, FloatingBackButton } from '@/src/shared/components';
 import { ListItem, SearchBar } from './components';
 import { useComponentList } from './hooks';
 

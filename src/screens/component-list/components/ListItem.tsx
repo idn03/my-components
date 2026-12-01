@@ -1,6 +1,6 @@
 import { Pressable, View } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
-import { AppText } from '@/src/shared-components';
+import { AppText } from '@/src/shared/components';
 
 interface ListItemProps {
   id: string;
