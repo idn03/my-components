@@ -43,7 +43,7 @@ export const ComponentListScreen = () => {
               itemDelays.get(section.data[0]?.id) ?? 0,
             )}
           >
-            <AppText variant="subtitle" className="bg-white font-nunito-bold">
+            <AppText variant="heading" className="bg-white">
               {section.title}
             </AppText>
           </Animated.View>

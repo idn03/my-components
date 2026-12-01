@@ -1,7 +1,7 @@
 import type React from 'react';
 import { Text } from 'react-native';
 
-type AppTextVariant = 'title' | 'subtitle' | 'content' | 'caption';
+type AppTextVariant = 'title' | 'heading' | 'content' | 'caption';
 
 export interface AppTextProps {
   variant?: AppTextVariant;
@@ -11,7 +11,7 @@ export interface AppTextProps {
 
 const variantClasses: Record<AppTextVariant, string> = {
   title: 'font-nunito-bold text-[40px]',
-  subtitle: 'font-nunito text-[16px]',
+  heading: 'font-nunito-bold text-[20px]',
   content: 'font-nunito text-[14px]',
   caption: 'font-nunito-light text-[14px]',
 };
