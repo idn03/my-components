@@ -1,9 +1,9 @@
 import type React from 'react';
-import { Text } from 'react-native';
+import { Text, type TextProps } from 'react-native';
 
 type AppTextVariant = 'title' | 'heading' | 'content' | 'caption';
 
-export interface AppTextProps {
+export interface AppTextProps extends TextProps {
   variant?: AppTextVariant;
   children: React.ReactNode;
   className?: string;
@@ -20,9 +20,10 @@ export const AppText: React.FC<AppTextProps> = ({
   variant = 'content',
   children,
   className = '',
+  ...textProps
 }) => {
   return (
-    <Text className={`${variantClasses[variant]} ${className}`.trim()}>
+    <Text {...textProps} className={`${variantClasses[variant]} ${className}`.trim()}>
       {children}
     </Text>
   );

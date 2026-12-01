@@ -1,3 +1,6 @@
+export { AppHeader } from './AppHeader';
+export { CodePreview } from './CodePreview';
+export type { CodePreviewProps } from './CodePreview';
 export { AppText } from './AppText';
 export type { AppTextProps } from './AppText';
 export { PressableText } from './PressableText';

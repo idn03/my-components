@@ -1,0 +1,1 @@
+export { AutoScrollTextScreen as default } from '@/src/screens/autoscroll-text/AutoScrollTextScreen';

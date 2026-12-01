@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import components from '../../../shared/components.json';
+import components from '@/src/shared/component-catalog.json';
 
 export const useComponentList = () => {
   const [query, setQuery] = useState('');
