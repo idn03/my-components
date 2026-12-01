@@ -2,56 +2,56 @@
   {
     "id": "buttons",
     "name": "Buttons",
-    "href": "/component-list/buttons",
+    "href": "/buttons",
     "description": "Reusable button styles for primary actions, secondary choices, loading states, and disabled interactions.",
     "keywords": ["button", "action", "primary", "secondary", "loading", "disabled"]
   },
   {
     "id": "bottom-sheet",
     "name": "Bottom Sheet",
-    "href": "/component-list/bottom-sheet",
+    "href": "/bottom-sheet",
     "description": "A panel that slides up from the bottom for focused content, actions, or forms without losing screen context.",
     "keywords": ["modal", "panel", "actions", "form", "overlay"]
   },
   {
     "id": "tabs-view",
     "name": "Tabs View",
-    "href": "/component-list/tabs-view",
+    "href": "/tabs-view",
     "description": "Switch between related content sections with labeled tabs and a clear view of the selected panel.",
     "keywords": ["tabs", "navigation", "sections", "switch"]
   },
   {
     "id": "bottom-tab",
     "name": "Bottom Tab",
-    "href": "/component-list/bottom-tab",
+    "href": "/bottom-tab",
     "description": "Persistent bottom navigation for moving between main app sections, with clear active states and labels.",
     "keywords": ["tab", "bottom navigation", "navigation", "active state"]
   },
   {
     "id": "multiple-drawer",
     "name": "Multiple Drawer",
-    "href": "/component-list/multiple-drawer",
+    "href": "/multiple-drawer",
     "description": "A side drawer for nested navigation or extra actions, opened from the edge and dismissed after selection.",
     "keywords": ["drawer", "side menu", "navigation", "nested", "actions"]
   },
   {
     "id": "floating-navigator",
     "name": "Floating Navigator",
-    "href": "/component-list/floating-navigator",
+    "href": "/floating-navigator",
     "description": "A compact floating control for quick access to key destinations without taking permanent screen space.",
     "keywords": ["floating", "navigation", "quick access", "navigator"]
   },
   {
     "id": "toast-message",
     "name": "Toast Message",
-    "href": "/component-list/toast-message",
+    "href": "/toast-message",
     "description": "Brief, nonblocking feedback for confirmations, errors, or status updates that disappears automatically.",
     "keywords": ["toast", "notification", "feedback", "confirmation", "error"]
   },
   {
     "id": "autoscroll-text",
     "name": "AutoScroll Text",
-    "href": "/component-list/autoscroll-text",
+    "href": "/autoscroll-text",
     "description": "Automatically scrolls long or clipped text to reveal the full message while keeping the layout compact.",
     "keywords": ["text", "scroll", "overflow", "marquee", "long text"]
   }
