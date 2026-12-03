@@ -19,6 +19,8 @@ repository.
 12. Investigate unclear failures with temporary diagnostic logging, then remove
     noise that is not part of the intended behavior.
 13. Do not uncritically accept requirements or agent claims; verify evidence.
+14. Always use NativeWind classes for styling. Reserve inline styles for dynamic
+    values that cannot be expressed with classes, such as calculated safe-area offsets.
 
 ## Repository hygiene
 
