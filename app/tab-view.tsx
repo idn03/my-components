@@ -1,0 +1,1 @@
+export { TabsViewScreen } from "@/src/screens/tabs-view/TabsViewScreen";
