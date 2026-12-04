@@ -16,7 +16,7 @@
   {
     "id": "tabs-view",
     "name": "Tabs View",
-    "href": "/tabs-view",
+    "href": "/tab-view",
     "description": "Switch between related content sections with labeled tabs and a clear view of the selected panel.",
     "keywords": ["tabs", "navigation", "sections", "switch"]
   },

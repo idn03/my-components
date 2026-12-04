@@ -13,7 +13,10 @@ repository.
 6. Separate pure logic, data structures, and side effects.
 7. Maximize testability through pure logic and dependency injection.
 8. Prefer built-in or proven dependencies over custom infrastructure.
-9. Use named exports and kebab-case paths; avoid unnecessary barrel files.
+9. Use named exports. React component and screen filenames must use PascalCase
+   matching the exported component, such as `TabView.tsx` and `TabsViewScreen.tsx`.
+   Use kebab-case for directories and other files, except filenames required by
+   the framework (such as Expo Router route files). Avoid unnecessary barrel files.
 10. Apply YAGNI: keep the core small and avoid speculative abstractions.
 11. Log errors in catch paths; never silently swallow failures.
 12. Investigate unclear failures with temporary diagnostic logging, then remove
