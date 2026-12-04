@@ -1,0 +1,1 @@
+export { ToastScreen as default } from "@/src/screens/toast/ToastScreen";
