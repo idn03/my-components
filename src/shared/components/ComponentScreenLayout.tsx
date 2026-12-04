@@ -105,6 +105,6 @@ export const ComponentScreenLayout: React.FC<ComponentScreenLayoutProps> = ({
         </View>
       ) : null}
     </ScrollView>
-    <FloatingBackButton />
+    <FloatingBackButton href="/component-list" />
   </View>
 );
