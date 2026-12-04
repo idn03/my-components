@@ -38,7 +38,7 @@ export const TabView = ({
     <View className="flex-1 gap-4">
       <TabBar items={items} activeIndex={activeIndex} position={position}
         onSelect={(index) => pager.current?.setPage(index)} />
-      <StyledPagerView ref={pager} className="flex-1" initialPage={startIndex}
+      <StyledPagerView ref={pager} className="flex-1" initialPage={startIndex} pageMargin={4}
         layoutDirection="ltr" scrollEnabled={swipeEnabled} keyboardDismissMode="on-drag"
         onPageScroll={({ nativeEvent }) => {
           position.value = nativeEvent.position + nativeEvent.offset;
