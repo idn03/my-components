@@ -1,8 +1,10 @@
 import { Pressable, View } from 'react-native';
 import { usePathname, useRouter, type Href } from 'expo-router';
 import { ArrowLeft, ArrowRight } from 'lucide-react-native/icons';
-import components from '../component-catalog.json';
+import componentCatalog from '../component-catalog.json';
 import { AppText } from './AppText';
+
+const components = [...componentCatalog].sort((a, b) => a.name.localeCompare(b.name));
 
 export const AppHeader = () => {
   const router = useRouter();
