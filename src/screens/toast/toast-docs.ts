@@ -1,5 +1,5 @@
 export const usage = [{
-  description: 'Control visibility in the parent. The left X and auto-dismiss both call onDismiss.',
+  description: 'Control visibility in the parent. The right X and auto-dismiss both call onDismiss.',
   code: `import { useCallback, useState } from 'react';
 import { Button, View } from 'react-native';
 import { ToastMessage } from './components/ToastMessage';
@@ -20,11 +20,12 @@ export const Example = () => {
   );
 };`,
 }, {
-  description: 'Set duration to 0 to keep the toast visible until the X is tapped.',
+  description: 'Use the light theme and duration 0 to keep the toast visible until the X is tapped.',
   code: `<ToastMessage
   message="Please check your connection and try again."
   visible={visible}
   onDismiss={dismiss}
+  theme="light"
   duration={0}
 />`,
 }];
@@ -40,10 +41,14 @@ export const toastProps = [
   },
   {
     name: 'onDismiss', type: '() => void',
-    description: 'Called by the left X or the timer. Set visible to false in this callback.',
+    description: 'Called by the right X or the timer. Set visible to false in this callback.',
   },
   {
     name: 'duration', type: 'number', defaultValue: '4000',
     description: 'Milliseconds before dismissal. Set to 0 to disable the timer.',
+  },
+  {
+    name: 'theme', type: "'light' | 'dark'", defaultValue: "'dark'",
+    description: 'Light uses a white background with black text and X; dark uses a black background with white text and X.',
   },
 ];

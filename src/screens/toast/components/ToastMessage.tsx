@@ -9,10 +9,11 @@ export interface ToastMessageProps {
   visible: boolean;
   onDismiss: () => void;
   duration?: number;
+  theme?: 'light' | 'dark';
 }
 
 export const ToastMessage = ({
-  message, visible, onDismiss, duration = 4000,
+  message, visible, onDismiss, duration = 4000, theme = 'dark',
 }: ToastMessageProps) => {
   const dismissOnTimeout = useEffectEvent(onDismiss);
 
@@ -32,15 +33,18 @@ export const ToastMessage = ({
     <Animated.View
       entering={FadeInUp.duration(180).reduceMotion(ReduceMotion.System)}
       exiting={FadeOutUp.duration(150).reduceMotion(ReduceMotion.System)}
-      className="w-full flex-row items-center gap-2 rounded-2xl bg-black p-2">
-      <Pressable accessibilityRole="button" accessibilityLabel="Dismiss notification"
-        onPress={onDismiss} className="h-11 w-11 shrink-0 items-center justify-center">
-        <X size={22} color="white" strokeWidth={2} accessible={false} />
-      </Pressable>
+      className={`w-full flex-row items-center gap-2 rounded-2xl border border-black p-2 ${
+        theme === 'light' ? 'bg-white' : 'bg-black'}`}>
       <AppText accessibilityLiveRegion="polite"
-        className="min-w-0 flex-1 py-2 pr-4 text-[15px] text-white">
+        className={`min-w-0 flex-1 py-2 pl-4 text-[15px] ${
+          theme === 'light' ? 'text-black' : 'text-white'}`}>
         {message}
       </AppText>
+      <Pressable accessibilityRole="button" accessibilityLabel="Dismiss notification"
+        onPress={onDismiss} className="h-11 w-11 shrink-0 items-center justify-center">
+        <X size={22} color={theme === 'light' ? 'black' : 'white'}
+          strokeWidth={2} accessible={false} />
+      </Pressable>
     </Animated.View>
   );
 };
