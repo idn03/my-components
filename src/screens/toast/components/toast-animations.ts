@@ -6,7 +6,7 @@ export const wipeFromLeft = (values: EntryAnimationsValues) => {
   return {
     initialValues: { transform: [{ translateX: -values.targetWidth }] },
     animations: {
-      transform: [{ translateX: withTiming(0, { duration: 240, reduceMotion: ReduceMotion.System }) }],
+      transform: [{ translateX: withTiming(0, { duration: 340, reduceMotion: ReduceMotion.System }) }],
     },
   };
 };
@@ -16,7 +16,7 @@ export const wipeContents = (values: EntryAnimationsValues) => {
   return {
     initialValues: { transform: [{ translateX: values.targetWidth }] },
     animations: {
-      transform: [{ translateX: withTiming(0, { duration: 240, reduceMotion: ReduceMotion.System }) }],
+      transform: [{ translateX: withTiming(0, { duration: 340, reduceMotion: ReduceMotion.System }) }],
     },
   };
 };

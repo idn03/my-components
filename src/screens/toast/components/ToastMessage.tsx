@@ -37,8 +37,8 @@ export const ToastMessage = ({
   const isWipe = appearEffect === 'wipe-from-left';
   const toast = (
     <Animated.View
-      entering={isWipe ? wipeContents : FadeInUp.duration(180).reduceMotion(ReduceMotion.System)}
-      exiting={isWipe ? undefined : FadeOutUp.duration(150).reduceMotion(ReduceMotion.System)}
+      entering={isWipe ? wipeContents : FadeInUp.duration(280).reduceMotion(ReduceMotion.System)}
+      exiting={isWipe ? undefined : FadeOutUp.duration(250).reduceMotion(ReduceMotion.System)}
       className={`w-full flex-row items-center gap-2 rounded-full p-2 shadow-sm ${
         theme === 'light' ? 'bg-white' : 'bg-black'}`}>
       <View className="min-w-0 flex-1 flex-row items-center gap-1 py-2 pl-4">
@@ -62,7 +62,7 @@ export const ToastMessage = ({
 
   return isWipe ? (
     <Animated.View entering={wipeFromLeft}
-      exiting={FadeOutUp.duration(150).reduceMotion(ReduceMotion.System)}
+      exiting={FadeOutUp.duration(250).reduceMotion(ReduceMotion.System)}
       className="w-full overflow-hidden rounded-full">
       {toast}
     </Animated.View>

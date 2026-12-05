@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { Check } from 'lucide-react-native/icons';
 import { AppText } from '@/src/shared/components/AppText';
 import { ToastMessage, type ToastMessageProps } from './ToastMessage';
 
@@ -21,7 +20,7 @@ export const ToastPreview = () => {
     <View className="min-h-[200px] justify-between gap-6 rounded-2xl bg-[#f1f0eb] p-4">
       <View className="min-h-[88px] justify-center">
         <ToastMessage key={notificationId} visible={visible} onDismiss={dismiss}
-          theme={theme} appearEffect={appearEffect} leftIcon={Check}
+          theme={theme} appearEffect={appearEffect}
           message="Your changes have been saved." />
         {!visible && (
           <AppText className="py-4 text-center text-black">

@@ -29,15 +29,12 @@ export const Example = () => {
   duration={0}
 />`,
 }, {
-  description: 'Reveal the toast from the left and place a Lucide icon 4px before the text.',
-  code: `import { Check } from 'lucide-react-native/icons';
-
-<ToastMessage
+  description: 'Reveal the toast from the left.',
+  code: `<ToastMessage
   message="Your changes have been saved."
   visible={visible}
   onDismiss={dismiss}
   appearEffect="wipe-from-left"
-  leftIcon={Check}
 />`,
 }];
 
