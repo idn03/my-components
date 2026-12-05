@@ -15,7 +15,7 @@ export const ToastPreview = () => {
   };
 
   return (
-    <View className="min-h-[240px] justify-between gap-6 rounded-2xl border border-black bg-white p-4">
+    <View className="min-h-[200px] justify-between gap-6 rounded-2xl bg-[#f1f0eb] p-4">
       <View className="min-h-[88px] justify-center">
         <ToastMessage key={notificationId} visible={visible} onDismiss={dismiss}
           theme={theme} message="Your changes have been saved." />
@@ -26,19 +26,11 @@ export const ToastPreview = () => {
         )}
       </View>
       <View className="gap-3">
-        <AppText className="text-center text-black">
-          Closes after 4 seconds or when you tap the X.
-        </AppText>
         <View className="flex-row flex-wrap gap-3">
           <Pressable accessibilityRole="button" accessibilityLabel="Show light toast"
             onPress={() => showToast('light')}
-            className="min-h-12 min-w-[104px] flex-1 items-center justify-center rounded-xl border border-black bg-white px-3 py-3">
-            <AppText className="font-nunito-bold text-black">Show light</AppText>
-          </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Show dark toast"
-            onPress={() => showToast('dark')}
-            className="min-h-12 min-w-[104px] flex-1 items-center justify-center rounded-xl border border-black bg-black px-3 py-3">
-            <AppText className="font-nunito-bold text-white">Show dark</AppText>
+            className="min-h-12 min-w-[104px] flex-1 items-center justify-center">
+            <AppText className="font-nunito-bold text-black">Show toast</AppText>
           </Pressable>
         </View>
       </View>

@@ -33,7 +33,7 @@ export const ToastMessage = ({
     <Animated.View
       entering={FadeInUp.duration(180).reduceMotion(ReduceMotion.System)}
       exiting={FadeOutUp.duration(150).reduceMotion(ReduceMotion.System)}
-      className={`w-full flex-row items-center gap-2 rounded-2xl border border-black p-2 ${
+      className={`w-full flex-row items-center gap-2 rounded-full p-2 shadow-sm ${
         theme === 'light' ? 'bg-white' : 'bg-black'}`}>
       <AppText accessibilityLiveRegion="polite"
         className={`min-w-0 flex-1 py-2 pl-4 text-[15px] ${

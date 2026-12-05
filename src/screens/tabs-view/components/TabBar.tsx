@@ -28,7 +28,7 @@ export const TabBar = ({ items, activeIndex, position, onSelect }: TabBarProps) 
   }, [activeIndex, tabWidth, width]);
 
   return (
-    <View className="overflow-hidden rounded-[18px] bg-[#fafafa]"
+    <View className="overflow-hidden rounded-[18px] bg-white"
       onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}>
       <ScrollView ref={scroll} horizontal showsHorizontalScrollIndicator={false}
         bounces={false} contentContainerClassName="relative flex-row"
