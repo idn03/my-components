@@ -28,6 +28,17 @@ export const Example = () => {
   theme="light"
   duration={0}
 />`,
+}, {
+  description: 'Reveal the toast from the left and place a Lucide icon 4px before the text.',
+  code: `import { Check } from 'lucide-react-native/icons';
+
+<ToastMessage
+  message="Your changes have been saved."
+  visible={visible}
+  onDismiss={dismiss}
+  appearEffect="wipe-from-left"
+  leftIcon={Check}
+/>`,
 }];
 
 export const toastProps = [
@@ -50,5 +61,13 @@ export const toastProps = [
   {
     name: 'theme', type: "'light' | 'dark'", defaultValue: "'dark'",
     description: 'Light uses a white background with black text and X; dark uses a black background with white text and X.',
+  },
+  {
+    name: 'appearEffect', type: "'float-in' | 'wipe-from-left'", defaultValue: "'float-in'",
+    description: 'Entrance animation. Both effects respect reduced-motion settings.',
+  },
+  {
+    name: 'leftIcon', type: 'LucideIcon',
+    description: 'Optional icon placed 4px before the text. Its color follows the theme.',
   },
 ];
