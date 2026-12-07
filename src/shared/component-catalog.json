@@ -54,5 +54,26 @@
     "href": "/autoscroll-text",
     "description": "Automatically scrolls long or clipped text to reveal the full message while keeping the layout compact.",
     "keywords": ["text", "scroll", "overflow", "marquee", "long text"]
+  },
+  {
+    "id": "swipe-bar",
+    "name": "Swipe Bar",
+    "href": "/swipe-bar",
+    "description": "A swipeable bar that lets users trigger an action with a deliberate gesture.",
+    "keywords": ["swipe", "gesture", "bar", "action", "drag"]
+  },
+  {
+    "id": "arc-picker",
+    "name": "Arc Picker",
+    "href": "/arc-picker",
+    "description": "A curved selector for choosing an option by pressing and swiping up or down through the list.",
+    "keywords": ["arc", "picker", "select", "hold", "swipe", "gesture", "options"]
+  },
+  {
+    "id": "ring-chart",
+    "name": "Ring Chart",
+    "href": "/ring-chart",
+    "description": "A circular health overview made of colorful icon segments arranged around a central score.",
+    "keywords": ["health", "ring", "chart", "score", "icons", "segments", "radial", "circle"]
   }
 ]
