@@ -36,6 +36,14 @@ export const Example = () => {
   onDismiss={dismiss}
   appearEffect="wipe-from-left"
 />`,
+}, {
+  description: 'Customize the toast container with NativeWind classes.',
+  code: `<ToastMessage
+  message="Your changes have been saved."
+  visible={visible}
+  onDismiss={dismiss}
+  className="rounded-xl px-4 py-3"
+/>`,
 }];
 
 export const toastProps = [
@@ -66,5 +74,13 @@ export const toastProps = [
   {
     name: 'leftIcon', type: 'LucideIcon',
     description: 'Optional icon placed 4px before the text. Its color follows the theme.',
+  },
+  {
+    name: 'customize', type: 'StyleProp<ViewStyle>',
+    description: 'Optional React Native styles applied to the toast container.',
+  },
+  {
+    name: 'className', type: 'string',
+    description: 'Optional NativeWind classes added to the toast container.',
   },
 ];
