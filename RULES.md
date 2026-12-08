@@ -27,10 +27,14 @@ repository.
 
 ## Repository hygiene
 
-29. Create or resume a task branch before planning or editing; never deliver
-    task changes directly on the base branch.
-30. Run and record required local checks before each completion commit, then
-    push the task branch after completed commits or a resumable recovery commit.
+29. Do all work for a local calendar day on one daily branch named
+    `<ordinal>-<month>-<year>` (for example, `8th-december-2026`). Start each
+    new day from the latest `origin/main`; never make task changes directly on
+    `main`.
+30. Before ending the day, run the applicable local checks, commit the day's
+    work, push the daily branch, and open a pull request to `main` with a
+    concise change summary and user-facing patch notes. See
+    [Daily Git workflow](docs/git-workflow.md).
 31. Keep temporary investigation or run documents in `docs/temps/`, using a UTC
     timestamp prefix, and report their paths.
 32. Do not modify generated files or dependency lockfiles without a reason tied

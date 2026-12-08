@@ -19,6 +19,8 @@ Create a root-level `components/` directory for your first component. For exampl
 
 Have a React Native component you think others would find useful? You’re invited to contribute it! Add a preview so people can see it in action, then open a pull request. New ideas, improvements, and feedback are all welcome—thanks for helping this collection grow.
 
+Repository changes use one dated branch per workday. See the [daily Git workflow](docs/git-workflow.md) and [GitHub ruleset setup](docs/github-ruleset-setup.md).
+
 ## Reuse a component
 
 Copy the component and any local files it imports into the destination project. Install the packages it uses. For components styled with NativeWind, make sure the destination app has NativeWind configured and scans the component’s new location. Then import the component into the screen where you need it.
