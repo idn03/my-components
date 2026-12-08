@@ -13,11 +13,39 @@ Press `i` to open the iOS simulator or `a` to open the Android emulator. Run `pn
 
 ## Add a component
 
-Create a root-level `components/` directory for your first component. For example, save a reusable button in `components/Button.tsx` and render it in the [home screen](app/index.tsx) to preview it. The [Tailwind configuration](tailwind.config.js) already scans both directories for NativeWind classes.
+Each catalog item has a reusable component, a live preview screen, and an Expo Router route. Follow these steps to add one:
+
+1. **Add it to the catalog.** Add an object to [`src/shared/component-catalog.json`](src/shared/component-catalog.json) with a unique kebab-case `id`, display `name`, route `href`, short `description`, and searchable `keywords`:
+
+   ```json
+   {
+     "id": "notice-card",
+     "name": "Notice Card",
+     "href": "/notice-card",
+     "description": "A compact card for a notice or status update.",
+     "keywords": ["notice", "card", "status"]
+   }
+   ```
+
+   The component list reads this file and sorts items alphabetically, so you do not need to edit the list screen.
+
+2. **Build the component and preview.** Create `src/screens/<id>/components/<ComponentName>.tsx` for the reusable component and `src/screens/<id>/components/<ComponentName>Preview.tsx` for an interactive example. Keep component-specific files in this folder.
+
+3. **Create the guide screen.** Add `src/screens/<id>/<ScreenName>Screen.tsx`. Use the shared `ComponentScreenLayout` from `@/src/shared/components` to show the preview, code usage examples, props, dependencies, and any important notes. See an existing screen such as [`AutoScrollTextScreen.tsx`](src/screens/autoscroll-text/AutoScrollTextScreen.tsx) for the pattern.
+
+4. **Connect the route.** Create `app/<route>.tsx` where `<route>` matches the path in the catalog `href`. Export the screen as the default route component:
+
+   ```tsx
+   export { NoticeCardScreen as default } from '@/src/screens/notice-card/NoticeCardScreen';
+   ```
+
+5. **Check the result.** Run `pnpm typecheck`, then open the new entry from the component list and confirm the preview and usage examples work. If the component needs a package that is not installed, add it with pnpm and include it in the screen's dependency list.
 
 ## Contribute
 
 Have a React Native component you think others would find useful? You’re invited to contribute it! Add a preview so people can see it in action, then open a pull request. New ideas, improvements, and feedback are all welcome—thanks for helping this collection grow.
+
+Repository changes use one dated branch per workday. See the [daily Git workflow](docs/git-workflow.md) and [GitHub ruleset setup](docs/github-ruleset-setup.md).
 
 ## Reuse a component
 

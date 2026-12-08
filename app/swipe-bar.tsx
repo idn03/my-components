@@ -1,0 +1,1 @@
+export { SwipeBarScreen as default } from "@/src/screens/swipe-bar/SwipeBarScreen";
