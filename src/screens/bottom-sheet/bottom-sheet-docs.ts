@@ -1,12 +1,13 @@
 export const usage = [
   {
-    description: 'Provide ordered snap points and render content inside BottomSheetPanel.',
+    description: 'Provide ordered snap points, render sheet content, and present it from a trigger.',
     code: `import { useRef } from 'react';
-import BottomSheet from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { BottomSheetPanel } from './components/BottomSheetPanel';
 
-const sheetRef = useRef<BottomSheet>(null);
+const sheetRef = useRef<BottomSheetModal>(null);
 
+<Button onPress={() => sheetRef.current?.present()}>Open sheet</Button>
 <BottomSheetPanel ref={sheetRef} snapPoints={['45%', '85%']}>
   <YourSheetContent />
 </BottomSheetPanel>`,
@@ -14,15 +15,15 @@ const sheetRef = useRef<BottomSheet>(null);
   {
     description: 'Control the sheet with its ref from buttons or other actions.',
     code: `sheetRef.current?.snapToIndex(1);
-sheetRef.current?.close();`,
+sheetRef.current?.dismiss();`,
   },
 ];
 
 export const bottomSheetProps = [
   {
     name: 'ref',
-    type: 'Ref<BottomSheet>',
-    description: 'Gives access to snapToIndex, expand, collapse, and close methods.',
+    type: 'Ref<BottomSheetModal>',
+    description: 'Presents and controls the modal sheet with methods such as present, snapToIndex, and dismiss.',
   },
   {
     name: 'snapPoints',

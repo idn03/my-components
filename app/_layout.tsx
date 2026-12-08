@@ -1,4 +1,5 @@
 import '../global.css';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -18,12 +19,14 @@ export default function RootLayout() {
     <GestureHandlerRootView style={styles.container}>
       <SafeAreaProvider>
         <SafeAreaView style={styles.container}>
-          <KeyboardAvoidingView
-            style={styles.container}
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          >
-            <Stack screenOptions={{ headerShown: false }} />
-          </KeyboardAvoidingView>
+          <BottomSheetModalProvider>
+            <KeyboardAvoidingView
+              style={styles.container}
+              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            >
+              <Stack screenOptions={{ headerShown: false }} />
+            </KeyboardAvoidingView>
+          </BottomSheetModalProvider>
         </SafeAreaView>
       </SafeAreaProvider>
     </GestureHandlerRootView>

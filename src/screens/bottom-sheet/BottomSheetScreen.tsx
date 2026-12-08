@@ -15,8 +15,9 @@ export const BottomSheetScreen = () => (
     ]}
     notes={(
       <AppText>
-        Place BottomSheet inside a parent with a bounded height and wrap the app in
-        GestureHandlerRootView. Use BottomSheetScrollView for content that needs to scroll.
+        The modal is presented above the screen and dims the background with #00000025.
+        Wrap the app in GestureHandlerRootView and BottomSheetModalProvider. The panel uses
+        BottomSheetScrollView so longer content can scroll.
       </AppText>
     )}
   />
