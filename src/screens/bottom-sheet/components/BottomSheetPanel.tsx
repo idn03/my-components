@@ -7,11 +7,24 @@ import {
 import { View } from 'react-native';
 import type { ReactNode, Ref } from 'react';
 
-interface BottomSheetPanelProps {
+interface BottomSheetPanelBaseProps {
   ref: Ref<BottomSheetModal>;
-  snapPoints: Array<number | string>;
   children: ReactNode;
+  index?: number;
 }
+
+type BottomSheetPanelProps = BottomSheetPanelBaseProps & (
+  | {
+    enableDynamicSizing?: true;
+    snapPoints?: Array<number | string>;
+    maxDynamicContentSize?: number;
+  }
+  | {
+    enableDynamicSizing: false;
+    snapPoints: Array<number | string>;
+    maxDynamicContentSize?: never;
+  }
+);
 
 const renderBackdrop = (props: BottomSheetBackdropProps) => (
   <BottomSheetBackdrop
@@ -23,18 +36,26 @@ const renderBackdrop = (props: BottomSheetBackdropProps) => (
   />
 );
 
-export const BottomSheetPanel = ({ ref, snapPoints, children }: BottomSheetPanelProps) => (
+export const BottomSheetPanel = ({
+  ref,
+  children,
+  index = 0,
+  enableDynamicSizing = true,
+  snapPoints,
+  maxDynamicContentSize,
+}: BottomSheetPanelProps) => (
   <BottomSheetModal
     ref={ref}
-    index={0}
+    index={index}
     snapPoints={snapPoints}
-    enableDynamicSizing={false}
+    enableDynamicSizing={enableDynamicSizing}
+    maxDynamicContentSize={maxDynamicContentSize}
     enablePanDownToClose
     backdropComponent={renderBackdrop}
     backgroundStyle={{ backgroundColor: '#fffefa', borderRadius: 26 }}
     handleIndicatorStyle={{ backgroundColor: '#a9ada3', width: 38 }}
   >
-    <BottomSheetScrollView className="flex-1">
+    <BottomSheetScrollView>
       <View className="gap-3 px-5 pb-6 pt-2">{children}</View>
     </BottomSheetScrollView>
   </BottomSheetModal>

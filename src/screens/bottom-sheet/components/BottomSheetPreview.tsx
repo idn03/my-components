@@ -6,7 +6,6 @@ import { AppText } from '@/src/shared/components';
 import { BottomSheetPanel } from './BottomSheetPanel';
 
 const places = ['Central Library', 'Riverside Park', 'Old Town Market'];
-const snapPoints = ['55%', '90%'];
 
 export const BottomSheetPreview = () => {
   const sheetRef = useRef<BottomSheetModal>(null);
@@ -37,7 +36,7 @@ export const BottomSheetPreview = () => {
         </Pressable>
       </View>
 
-      <BottomSheetPanel ref={sheetRef} snapPoints={snapPoints}>
+      <BottomSheetPanel ref={sheetRef}>
         <View className="flex-row items-center justify-between">
           <View className="gap-1">
             <AppText variant="caption" className="font-nunito-bold uppercase tracking-[1.5px] text-[#778477]">
@@ -60,6 +59,7 @@ export const BottomSheetPreview = () => {
           className="mt-2 h-12 items-center justify-center rounded-full bg-[#355b43]">
           <AppText className="font-nunito-bold text-white">Use this place</AppText>
         </Pressable>
+        <View className="h-5" />
       </BottomSheetPanel>
     </View>
   );

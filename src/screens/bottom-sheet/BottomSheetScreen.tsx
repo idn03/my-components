@@ -1,3 +1,4 @@
+import { Linking, View } from 'react-native';
 import { AppText, ComponentScreenLayout } from '@/src/shared/components';
 import { BottomSheetPreview } from './components/BottomSheetPreview';
 import { bottomSheetProps, usage } from './bottom-sheet-docs';
@@ -14,11 +15,19 @@ export const BottomSheetScreen = () => (
       { name: 'NativeWind', version: '4.2.7' },
     ]}
     notes={(
-      <AppText>
-        The modal is presented above the screen and dims the background with #00000025.
-        Wrap the app in GestureHandlerRootView and BottomSheetModalProvider. The panel uses
-        BottomSheetScrollView so longer content can scroll.
-      </AppText>
+      <View className="gap-2">
+        <AppText>
+          Dynamic sizing is on by default, so the sheet fits its content. Set
+          maxDynamicContentSize to cap its height. For exact heights, set
+          enableDynamicSizing to false and provide snapPoints.
+        </AppText>
+        <AppText accessibilityRole="link" onPress={() => void Linking.openURL('https://gorhom.dev/react-native-bottom-sheet/dynamic-sizing')}
+          className="text-[#355b43] underline">Gorhom: dynamic sizing guide</AppText>
+        <AppText accessibilityRole="link" onPress={() => void Linking.openURL('https://gorhom.dev/react-native-bottom-sheet/props')}
+          className="text-[#355b43] underline">Gorhom: full props reference</AppText>
+        <AppText accessibilityRole="link" onPress={() => void Linking.openURL('https://github.com/gorhom/react-native-bottom-sheet')}
+          className="text-[#355b43] underline">Gorhom: source repository</AppText>
+      </View>
     )}
   />
 );
