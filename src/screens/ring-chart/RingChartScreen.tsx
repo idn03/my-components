@@ -2,9 +2,9 @@ import { View } from 'react-native';
 import { Activity, Bone, Dna, Heart } from 'lucide-react-native/icons';
 import { AppText, ComponentScreenLayout } from '@/src/shared/components';
 import { RingChart } from './components/RingChart';
-import type { RingChartItem } from './components/RingChart';
+import type { RingChartItem, RingChartTheme } from './components/RingChart';
 
-const theme = ['#CB7087', '#EDBECA', '#FFD6DC', '#EECAC1'];
+const theme: RingChartTheme = ['#CB7087', '#EDBECA', '#FFD6DC', '#EECAC1'];
 
 const items: RingChartItem[] = [
   { icon: Bone, content: 'Strength', percent: 17 },
@@ -14,13 +14,13 @@ const items: RingChartItem[] = [
 ];
 
 const usage = [{
-  description: 'Give each item an icon, a short content label, and a percentage. The theme palette is optional and accepts up to four colors.',
+  description: 'Give each segment an icon, an accessible content label, and a percentage. The chart picks a contrasting icon color automatically; any unassigned percentage appears as a muted ring.',
   code: `import { Brain, Heart, Leaf } from 'lucide-react-native/icons';
 import { AppText } from '@/src/shared/components';
 import { RingChart } from './components/RingChart';
 
 <RingChart
-  theme={['#F4D85C', '#AFC183', '#EFA8CC', '#AFC9EA']}
+  theme={['#CB7087', '#EDBECA']}
   centerContent={(
     <>
       <AppText className="font-nunito-bold text-[54px] text-[#20211f]">8.8</AppText>
@@ -28,22 +28,22 @@ import { RingChart } from './components/RingChart';
     </>
   )}
   items={[
-    { icon: Heart, content: 'Heart health', percent: 36 },
-    { icon: Brain, content: 'Mindfulness', percent: 34 },
-    { icon: Leaf, content: 'Recovery', percent: 30 },
+    { icon: Heart, content: 'Heart health', percent: 40 },
+    { icon: Brain, content: 'Mindfulness', percent: 25 },
+    { icon: Leaf, content: 'Recovery', percent: 15 },
   ]}
 />`,
 }];
 
 const props = [
-  { name: 'items', type: 'readonly RingChartItem[]', description: 'Chart segments. Each item has an icon, a short content label, and a percentage from 0 to 100. Values above 100 in total are scaled proportionally.' },
-  { name: 'items[].icon', type: 'LucideIcon | ReactElement', description: 'Small, borderless icon placed at the start of its segment. Its size is limited to fit the ring and arc.' },
-  { name: 'items[].content', type: 'string', description: 'Short label shown in the legend and announced with the item icon.' },
-  { name: 'items[].percent', type: 'number', description: 'Share of the ring used by this segment. Any unassigned share is drawn in translucent black.' },
+  { name: 'items', type: 'readonly RingChartItem[]', description: 'Segments to render. Items with non-positive or non-finite percentages are skipped. When the total exceeds 100, values are scaled proportionally.' },
+  { name: 'items[].icon', type: 'LucideIcon | ReactElement', description: 'Small, borderless icon placed near the start of its segment. Lucide icons receive the automatic contrast color; custom elements should accept a color prop.' },
+  { name: 'items[].content', type: 'string', description: 'Accessible label announced with the item icon. It is not rendered as visible text.' },
+  { name: 'items[].percent', type: 'number', description: 'Percentage of the ring assigned to this segment. A total below 100 leaves the remaining share in #00000025.' },
   { name: 'centerContent', type: 'ReactNode', description: 'Custom content rendered in the center of the chart.' },
-  { name: 'theme', type: 'readonly string[]', defaultValue: 'four soft pastel colors', description: 'Color palette for the segments. Up to four colors are used; additional items reuse the palette in order.' },
-  { name: 'iconColor', type: 'string', defaultValue: 'automatic contrast', description: 'Overrides the icon color for every item. By default, icons switch between dark and white for contrast against each segment color.' },
-  { name: 'size', type: 'number', defaultValue: '296', description: 'Chart diameter in points.' },
+  { name: 'theme', type: 'RingChartTheme', description: 'Required palette with one to four colors. Colors repeat in order when there are more items.' },
+  { name: 'iconColor', type: 'string', defaultValue: 'automatic contrast', description: 'Optional color override applied to every icon. If omitted, each icon uses white or dark ink based on its segment color.' },
+  { name: 'size', type: 'number', defaultValue: '296', description: 'Width and height of the chart canvas in points. The ring is inset to leave horizontal breathing room.' },
 ];
 
 export const RingChartScreen = () => (
@@ -72,7 +72,7 @@ export const RingChartScreen = () => (
     ]}
     notes={(
       <AppText>
-        Segment lengths follow the supplied percentages, with small gaps between segments. Any share below 100% is drawn in translucent black. Icons sit at the start of each segment without a badge or border, shrink to fit short segments, and automatically switch between dark and white for contrast. Set iconColor to override that choice. The legend shows each item label and percentage.
+        Segment lengths follow the supplied percentages, with gaps between segments. A total below 100% leaves a muted remainder ring; totals above 100% are scaled proportionally. Icons sit near the start of each segment without a badge or border, shrink to fit, and automatically switch between dark and white for contrast. Set iconColor to force one icon color across all segments.
       </AppText>
     )}
   />
