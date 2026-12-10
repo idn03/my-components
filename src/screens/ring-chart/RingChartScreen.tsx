@@ -10,7 +10,7 @@ const items: RingChartItem[] = [
   { icon: Bone, content: 'Strength', percent: 17 },
   { icon: Dna, content: 'Nutrition', percent: 8 },
   { icon: Activity, content: 'Movement', percent: 40 },
-  { icon: Heart, content: 'Heart health', percent: 15 },
+  { icon: Heart, content: 'Heart health', percent: 22 },
 ];
 
 const usage = [{

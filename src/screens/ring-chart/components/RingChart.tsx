@@ -10,6 +10,7 @@ const DARK_ICON_COLOR = '#30352c';
 const STROKE_WIDTH = 29;
 const ICON_SIZE = 18;
 const ARC_GAP = 16;
+const HORIZONTAL_PADDING = 8;
 
 export interface RingChartItem {
   icon: LucideIcon | ReactElement;
@@ -86,7 +87,7 @@ export const RingChart = ({
   const palette = theme.filter((color) => color.trim().length > 0).slice(0, 4);
   const colors = palette.length > 0 ? palette : DEFAULT_THEME;
   const center = size / 2;
-  const radius = center - ICON_SIZE / 2 - 4;
+  const radius = center - STROKE_WIDTH / 2 - HORIZONTAL_PADDING;
   const chartItems = items.filter((item) => Number.isFinite(item.percent) && item.percent > 0);
   const total = chartItems.reduce((sum, item) => sum + item.percent, 0);
   const scale = total > 100 ? 100 / total : 1;
