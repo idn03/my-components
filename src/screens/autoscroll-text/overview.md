@@ -23,6 +23,13 @@ To control whether the text is moving, pass a boolean `isStopped` prop:
 </AutoScrollText>
 ```
 
+## Structure and customization
+
+- `components/AutoScrollText.tsx` contains the public component, its prop type, text measurement, repeated text copies, and the Reanimated loop. Customize the text/icon layout and accessibility label here.
+- `SPEED_PIXELS_PER_SECOND` maps each speed to its movement rate. `LOOP_GAP` controls the blank space before the next repeated copy.
+- The component measures the viewport with `onLayout` and the content with an off-screen `AppText`. It only starts the animation after both widths are known. `isStopped` cancels the loop without changing the measured layout.
+- `AutoScrollTextScreen.tsx` supplies the showcase preview and usage/prop documentation. Keep reusable behavior in `components/AutoScrollText.tsx` rather than the screen.
+
 ## Props
 
 | Prop | Type | Default | Description |

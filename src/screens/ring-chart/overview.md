@@ -29,6 +29,13 @@ import { RingChart } from './components/RingChart';
 
 `content` is used as an accessibility label and is not shown as visible text. To force all icons to one color, pass `iconColor`. Custom icon elements should accept a `color` prop to use automatic contrast or the override.
 
+## Structure and customization
+
+- `components/RingChart.tsx` is the public component. It draws the remaining track and colored SVG paths, places each icon, and centers `centerContent`.
+- `components/ringChartLayout.ts` contains the item/theme types, arc and icon position calculations, percentage scaling, and automatic icon contrast. Change `RING_STROKE_WIDTH`, `ARC_GAP`, `HORIZONTAL_PADDING`, or `ICON_SIZE` there to tune the ring geometry.
+- `RingChart` requires a one-to-four-color `theme`. Colors cycle through items in order. Percentages below 100 leave a `#00000025` remainder; totals above 100 are normalized proportionally. Items with invalid or non-positive percentages are skipped.
+- `RingChartScreen.tsx` owns only the showcase values, preview styling, usage snippet, and prop table. Change its `theme` and `items` constants to customize the example without changing the reusable chart.
+
 ## Props
 
 | Prop | Type | Default | Description |

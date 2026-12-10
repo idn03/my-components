@@ -28,6 +28,13 @@ export const Example = () => {
 
 Use a Lucide icon component or a custom React element for either thumb icon. If a custom completion icon is omitted, the bar shows a check mark after completion.
 
+## Structure and customization
+
+- `components/SwipeBar.tsx` contains the reusable bar, its props, gesture handling, measured width, completion state, and spring animation. The `THUMB` constant controls thumb size; the travel inset is `16` points and completion is triggered after 78% of travel.
+- The `useEffect` resets the offset and completion state when `resetKey` changes or the track width is measured again. After successful completion, the thumb stays at the end until a reset.
+- Edit the track and thumb NativeWind classes in `SwipeBar.tsx` to change color, height, radius, label style, or disabled appearance. Keep custom visual styles on the component rather than the preview.
+- `components/SwipeBarPreview.tsx` demonstrates the lock icons and increments `resetKey` from its Try again action. `SwipeBarScreen.tsx` contains the showcase documentation and example code.
+
 ## Props
 
 | Prop | Type | Default | Description |

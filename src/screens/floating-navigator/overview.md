@@ -35,6 +35,13 @@ export const ExampleScreen = () => {
 
 Place the navigator beside your screen content in a full-height container, within a `SafeAreaProvider`. To use it with a router, provide route paths as item keys, pass the current path as `activeKey`, and navigate in `onSelect`.
 
+## Structure and customization
+
+- `components/FloatingNavigator.tsx` exports `FloatingNavigatorItem` and `FloatingNavigator`. It owns the open/closed state, modal, backdrop dismissal, safe-area placement, selection callback, and private `FloatingButton`.
+- The `items` and `activeKey` props are supplied by the parent. The navigator does not own the selected route; `onSelect` reports the chosen key so the parent can update state or navigate.
+- Customize the closed button position (`right-7 bottom-5`), open menu position, backdrop color, and selected/unselected label styles in `FloatingNavigator.tsx`.
+- `FloatingNavigatorScreen.tsx` wires the component to Expo Router for the preview. The `child-screens/` files are temporary preview destinations, not dependencies of the reusable navigator.
+
 ## Props
 
 | Prop | Type | Default | Description |
