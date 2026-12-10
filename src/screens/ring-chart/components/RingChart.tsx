@@ -10,7 +10,7 @@ const DARK_ICON_COLOR = '#30352c';
 const STROKE_WIDTH = 29;
 const ICON_SIZE = 18;
 const ARC_GAP = 16;
-const HORIZONTAL_PADDING = 8;
+const HORIZONTAL_PADDING = 16;
 
 export interface RingChartItem {
   icon: LucideIcon | ReactElement;
@@ -104,7 +104,7 @@ export const RingChart = ({
   const segments = chartItems.map((item, index) => {
     const percent = item.percent * scale;
     const zoneDegrees = percent * 3.6;
-    const gap = Math.min(ARC_GAP, zoneDegrees * 0.4);
+    const gap = Math.min(ARC_GAP, zoneDegrees * 0.6);
     const sweep = Math.max(0, zoneDegrees - gap);
     const iconSize = Math.min(ICON_SIZE, STROKE_WIDTH * 0.72, (sweep * Math.PI / 180 * radius) * 0.72);
     const iconAngle = angle + gap / 2 + (iconSize / (2 * radius)) * (180 / Math.PI);
