@@ -1,10 +1,10 @@
 import { View } from 'react-native';
-import { Activity, Bone, Brain, Dna, Heart, Leaf } from 'lucide-react-native/icons';
+import { Activity, Bone, Dna, Heart } from 'lucide-react-native/icons';
 import { AppText, ComponentScreenLayout } from '@/src/shared/components';
 import { RingChart } from './components/RingChart';
 import type { RingChartItem } from './components/RingChart';
 
-const theme = ['#F4D85C', '#AFC183', '#EFA8CC', '#AFC9EA'];
+const theme = ['#CB7087', '#EDBECA', '#FFD6DC', '#EECAC1'];
 
 const items: RingChartItem[] = [
   { icon: Bone, content: 'Strength', percent: 17 },

@@ -3,7 +3,6 @@ import type { ReactElement, ReactNode } from 'react';
 import { View } from 'react-native';
 import type { LucideIcon } from 'lucide-react-native';
 import Svg, { Path } from 'react-native-svg';
-import { AppText } from '@/src/shared/components';
 
 const DEFAULT_THEME = ['#F4D85C', '#AFC183', '#EFA8CC', '#AFC9EA'];
 const DARK_ICON_COLOR = '#30352c';
