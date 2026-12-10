@@ -75,5 +75,12 @@
     "href": "/ring-chart",
     "description": "A circular health overview made of colorful icon segments arranged around a central score.",
     "keywords": ["health", "ring", "chart", "score", "icons", "segments", "radial", "circle"]
+  },
+  {
+    "id": "scrolling-number",
+    "name": "Scrolling Number",
+    "href": "/scrolling-number",
+    "description": "A number that animates with a vertical scrolling effect as it appears.",
+    "keywords": ["number", "scrolling", "vertical", "animation", "counter", "appear"]
   }
 ]
