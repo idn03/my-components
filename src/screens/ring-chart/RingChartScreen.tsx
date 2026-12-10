@@ -8,11 +8,9 @@ const theme = ['#F4D85C', '#AFC183', '#EFA8CC', '#AFC9EA'];
 
 const items: RingChartItem[] = [
   { icon: Bone, content: 'Strength', percent: 17 },
-  { icon: Dna, content: 'Nutrition', percent: 15 },
-  { icon: Activity, content: 'Movement', percent: 18 },
-  { icon: Heart, content: 'Heart health', percent: 17 },
-  { icon: Brain, content: 'Mindfulness', percent: 16 },
-  { icon: Leaf, content: 'Recovery', percent: 17 },
+  { icon: Dna, content: 'Nutrition', percent: 8 },
+  { icon: Activity, content: 'Movement', percent: 40 },
+  { icon: Heart, content: 'Heart health', percent: 15 },
 ];
 
 const usage = [{
@@ -39,11 +37,12 @@ import { RingChart } from './components/RingChart';
 
 const props = [
   { name: 'items', type: 'readonly RingChartItem[]', description: 'Chart segments. Each item has an icon, a short content label, and a percentage from 0 to 100. Values above 100 in total are scaled proportionally.' },
-  { name: 'items[].icon', type: 'LucideIcon | ReactElement', description: 'Icon shown in a badge at the midpoint of its segment.' },
+  { name: 'items[].icon', type: 'LucideIcon | ReactElement', description: 'Small, borderless icon placed at the start of its segment. Its size is limited to fit the ring and arc.' },
   { name: 'items[].content', type: 'string', description: 'Short label shown in the legend and announced with the item icon.' },
-  { name: 'items[].percent', type: 'number', description: 'Share of the ring used by this segment. Any unassigned share remains open.' },
+  { name: 'items[].percent', type: 'number', description: 'Share of the ring used by this segment. Any unassigned share is drawn in translucent black.' },
   { name: 'centerContent', type: 'ReactNode', description: 'Custom content rendered in the center of the chart.' },
   { name: 'theme', type: 'readonly string[]', defaultValue: 'four soft pastel colors', description: 'Color palette for the segments. Up to four colors are used; additional items reuse the palette in order.' },
+  { name: 'iconColor', type: 'string', defaultValue: 'automatic contrast', description: 'Overrides the icon color for every item. By default, icons switch between dark and white for contrast against each segment color.' },
   { name: 'size', type: 'number', defaultValue: '296', description: 'Chart diameter in points.' },
 ];
 
@@ -73,7 +72,7 @@ export const RingChartScreen = () => (
     ]}
     notes={(
       <AppText>
-        Segment lengths follow the supplied percentages, with small gaps between segments. Percentages that add to less than 100 leave part of the ring open. The legend shows each item label and percentage.
+        Segment lengths follow the supplied percentages, with small gaps between segments. Any share below 100% is drawn in translucent black. Icons sit at the start of each segment without a badge or border, shrink to fit short segments, and automatically switch between dark and white for contrast. Set iconColor to override that choice. The legend shows each item label and percentage.
       </AppText>
     )}
   />
