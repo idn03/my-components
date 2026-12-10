@@ -1,0 +1,1 @@
+export { RingChartScreen as default } from "@/src/screens/ring-chart/RingChartScreen";
