@@ -14,6 +14,7 @@ export const usage: ComponentUsageExample[] = [
 <ScrollingNumber
   value="505000"
   suffix=" $"
+  direction="top-to-bottom"
   duration={1100}
   stagger={70}
   replayKey={replayKey}
@@ -24,6 +25,7 @@ export const usage: ComponentUsageExample[] = [
 
 export const scrollingNumberProps: ComponentPropInfo[] = [
   { name: 'value', type: 'number | string', description: 'Value to display. Digits animate; punctuation is rendered as static text.' },
+  { name: 'direction', type: "'top-to-bottom' | 'bottom-to-top'", defaultValue: "'bottom-to-top'", description: 'Vertical travel direction. Changing direction replays the animation.' },
   { name: 'suffix', type: 'string', defaultValue: "''", description: 'Static text after the value. Include a leading space when needed.' },
   { name: 'fontSize', type: 'number', defaultValue: '40', description: 'Text size in points. Choose a size that fits the available width.' },
   { name: 'duration', type: 'number', defaultValue: '1100', description: 'Duration of each digit animation in milliseconds.' },
