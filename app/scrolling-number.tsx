@@ -1,0 +1,1 @@
+export { ScrollingNumberScreen as default } from "@/src/screens/scrolling-number/ScrollingNumberScreen";

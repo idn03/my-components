@@ -1,14 +1,12 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import {
-  buildRingChartLayout,
-  renderRingChartIcon,
-  RING_STROKE_WIDTH,
-} from './ringChartLayout';
-import type { RingChartItem, RingChartTheme } from './ringChartLayout';
+import { buildRingChartLayout } from './ringChartLayout';
+import { RING_STROKE_WIDTH } from '../helpers/ring-chart-geometry';
+import { renderRingChartIcon } from '../helpers/ring-chart-icons';
+import type { RingChartItem, RingChartTheme } from '../helpers/ring-chart-types';
 
-export type { RingChartItem, RingChartTheme } from './ringChartLayout';
+export type { RingChartItem, RingChartTheme } from '../helpers/ring-chart-types';
 
 export interface RingChartProps {
   items: readonly RingChartItem[];

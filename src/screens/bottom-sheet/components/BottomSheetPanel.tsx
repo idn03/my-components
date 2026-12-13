@@ -52,8 +52,8 @@ export const BottomSheetPanel = ({
     maxDynamicContentSize={maxDynamicContentSize}
     enablePanDownToClose
     backdropComponent={renderBackdrop}
-    backgroundStyle={{ backgroundColor: '#fffefa', borderRadius: 26 }}
-    handleIndicatorStyle={{ backgroundColor: '#a9ada3', width: 38 }}
+    backgroundStyle={{ backgroundColor: '#ffffff', borderRadius: 26 }}
+    handleIndicatorStyle={{ backgroundColor: '#000000', width: 38 }}
   >
     <BottomSheetScrollView>
       <View className="gap-3 px-5 pb-6 pt-2">{children}</View>
