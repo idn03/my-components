@@ -51,6 +51,14 @@ jobs:
           fi
           echo "value=$value" >> "$GITHUB_OUTPUT"
 
+      - name: Collect recent recommendation feedback
+        uses: actions/github-script@v7
+        env:
+          RECOMMENDATION_DATE: ${{ steps.date.outputs.value }}
+        with:
+          script: |
+            await require('./.github/scripts/collect-feedback.cjs')({ github, context })
+
       - name: Generate recommendations
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -73,7 +81,8 @@ jobs:
             prompt="$(cat .github/prompts/daily-recommendations.md)
 
           Recommendation date: $RECOMMENDATION_DATE
-          Required output file: $output"
+          Required output file: $output
+          Reviewer preference data (JSON): $(cat "$RUNNER_TEMP/recommendation-feedback.json")"
             if timeout 12m opencode run --auto --model "$model" "$prompt"; then
               if [ -s "$output" ]; then
                 exit 0
@@ -104,6 +113,10 @@ jobs:
           const content = fs.readFileSync(file, 'utf8');
           const recommendations = [...content.matchAll(/^### Recommendation ([1-3]): (.+)$/gm)];
           const errors = [];
+          if (!/^## Feedback considered\n\s*\S/m.test(content) ||
+              !content.split('## Feedback considered')[1]?.split('### Recommendation')[0].trim()) {
+            errors.push('Describe the feedback considered before the recommendations.');
+          }
           if (recommendations.length !== 3 || recommendations.some((item, index) => item[1] !== String(index + 1))) {
             errors.push('Expected exactly three numbered recommendation headings.');
           }
@@ -136,6 +149,8 @@ jobs:
             - This pull request does not implement or merge any component.
 
             ## Review
+            Leave a conversation comment such as `Feedback: more ideas like #2, especially for offline forms.`
+            The next daily run uses recent feedback. To refresh this PR sooner, manually run the workflow with its date.
             Check the dated recommendation file and source links before merging.
           commit-message: "docs: add daily component recommendations"
           add-paths: recommendations/${{ steps.date.outputs.value }}.md

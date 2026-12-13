@@ -55,6 +55,13 @@ Review the sources and merge only recommendations you want to keep. To enable
 the workflow, add `NVIDIA_API_KEY` as a repository Actions secret. You can also
 run it manually from the Actions tab.
 
+To guide future picks, leave a PR conversation comment such as
+`Feedback: I liked #2 because it works offline. More form components, please.`
+The workflow considers the newest 20 matching comments from owners, members,
+and collaborators across the 14 most recently updated recommendation PRs,
+including closed PRs. Each report explains which feedback influenced its picks.
+To refresh an open PR, run the workflow manually with its recommendation date.
+
 ## Reuse a component
 
 Copy the component and any local files it imports into the destination project. Install the packages it uses. For components styled with NativeWind, make sure the destination app has NativeWind configured and scans the component’s new location. Then import the component into the screen where you need it.
