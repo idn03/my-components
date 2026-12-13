@@ -32,7 +32,10 @@ import { RingChart } from './components/RingChart';
 ## Structure and customization
 
 - `components/RingChart.tsx` is the public component. It draws the remaining track and colored SVG paths, places each icon, and centers `centerContent`.
-- `components/ringChartLayout.ts` contains the item/theme types, arc and icon position calculations, percentage scaling, and automatic icon contrast. Change `RING_STROKE_WIDTH`, `ARC_GAP`, `HORIZONTAL_PADDING`, or `ICON_SIZE` there to tune the ring geometry.
+- [ringChartLayout.ts](components/ringChartLayout.ts) filters items, scales percentages, assigns palette colors, and assembles segments in drawing order.
+- [ring-chart-geometry.ts](helpers/ring-chart-geometry.ts) builds the SVG arcs and positions the icons. Adjust `RING_STROKE_WIDTH`, `ARC_GAP`, `HORIZONTAL_PADDING`, or `ICON_SIZE` here.
+- [ring-chart-icons.ts](helpers/ring-chart-icons.ts) chooses a contrasting icon color and renders Lucide icons or custom React elements.
+- [ring-chart-types.ts](helpers/ring-chart-types.ts) defines the item, theme, segment, and layout types. Consumers can still import `RingChartItem` and `RingChartTheme` from `RingChart.tsx`.
 - `RingChart` requires a one-to-four-color `theme`. Colors cycle through items in order. Percentages below 100 leave a `#00000025` remainder; totals above 100 are normalized proportionally. Items with invalid or non-positive percentages are skipped.
 - `RingChartScreen.tsx` owns only the showcase values, preview styling, usage snippet, and prop table. Change its `theme` and `items` constants to customize the example without changing the reusable chart.
 
