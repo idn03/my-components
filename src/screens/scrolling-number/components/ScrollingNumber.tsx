@@ -1,5 +1,4 @@
-import { BlurTargetView, BlurView } from 'expo-blur';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Text, View } from 'react-native';
 import Animated, {
   cancelAnimation,
@@ -79,14 +78,12 @@ export const ScrollingNumber = ({
   value, suffix = '', fontSize = 40, duration = 1100,
   stagger = 70, color = '#000000', replayKey = 0, direction = 'bottom-to-top',
 }: ScrollingNumberProps) => {
-  const blurTarget = useRef<View>(null);
   const formatted = String(value);
   const height = Math.ceil(fontSize * 1.3);
 
   return (
     <View accessible accessibilityRole="text" accessibilityLabel={`${formatted}${suffix}`}
       style={{ overflow: 'hidden' }}>
-      <BlurTargetView ref={blurTarget}>
       <View key={`${formatted}-${replayKey}-${direction}`} accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants" style={{ flexDirection: 'row', alignItems: 'center' }}>
         {Array.from(formatted).map((character, index) => /[0-9]/.test(character) ? (
@@ -98,14 +95,6 @@ export const ScrollingNumber = ({
         {suffix ? <Text allowFontScaling={false} style={{ fontSize, lineHeight: height, color,
           fontFamily: 'Nunito-Bold', includeFontPadding: false }}>{suffix}</Text> : null}
       </View>
-      </BlurTargetView>
-      {(['top', 'bottom'] as const).map((edge) => (
-        <BlurView key={edge} pointerEvents="none" accessible={false}
-          accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-          blurTarget={blurTarget} blurMethod="dimezisBlurViewSdk31Plus"
-          intensity={35} tint="light"
-          style={{ position: 'absolute', left: 0, right: 0, [edge]: 0, height: height * 0.14 }} />
-      ))}
     </View>
   );
 };
