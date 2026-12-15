@@ -2,7 +2,7 @@
 
 `HoneycombPicker` displays circular items in a watch-inspired honeycomb grid. Drag in any direction and release to center and select the nearest enabled item, or tap an icon to select it directly. The selected item's label appears below the grid. Selection does not automatically open a screen or trigger another action.
 
-Items shrink away from the center. The selected bubble is 8 points larger than `itemSize` (72 by default) and uses `shadow-sm`. Disabled items have dashed borders and cannot be selected. Selection colors crossfade over 250 ms on both the old and new item. Reduced motion disables the crossfade, distance-based scaling, and spring animation; labeled bubbles support screen-reader activation.
+Items shrink away from the center. The selected bubble is 8 points larger than `itemSize` (72 by default) and uses `shadow-sm`. Disabled items have dashed borders and cannot be selected. Selection colors, border width (2 to 4 points), and diameter transition together over 250 ms on both the old and new item. Reduced motion applies selection styling immediately and disables distance-based scaling and spring animation; labeled bubbles support screen-reader activation.
 
 ## Usage
 

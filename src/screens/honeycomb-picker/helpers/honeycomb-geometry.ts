@@ -40,7 +40,7 @@ export const clampOffset = (value: number, min: number, max: number) => {
   return Math.max(min, Math.min(max, value));
 };
 
-export const bubbleSize = (size: number, selected: boolean) => {
+export const bubbleSize = (size: number, selection: boolean | number) => {
   'worklet';
-  return size + (selected ? 8 : 0);
+  return size + Number(selection) * 8;
 };

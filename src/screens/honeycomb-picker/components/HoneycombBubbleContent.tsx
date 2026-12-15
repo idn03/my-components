@@ -1,22 +1,14 @@
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
-import Animated, { cancelAnimation, useAnimatedStyle, useReducedMotion,
-  useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
 
 interface HoneycombBubbleContentProps {
-  selected: boolean;
+  progress: SharedValue<number>;
   renderContent: (isSelected: boolean) => ReactNode;
 }
 
-export const HoneycombBubbleContent = ({ selected, renderContent }: HoneycombBubbleContentProps) => {
-  const reducedMotion = useReducedMotion();
-  const progress = useSharedValue(selected ? 1 : 0);
+export const HoneycombBubbleContent = ({ progress, renderContent }: HoneycombBubbleContentProps) => {
   const selectedStyle = useAnimatedStyle(() => ({ opacity: progress.value }));
-
-  useEffect(() => {
-    progress.value = reducedMotion ? Number(selected) : withTiming(Number(selected), { duration: 250 });
-    return () => cancelAnimation(progress);
-  }, [progress, reducedMotion, selected]);
 
   return (
     <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
