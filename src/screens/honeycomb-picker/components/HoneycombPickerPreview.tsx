@@ -9,26 +9,26 @@ export const HoneycombPickerPreview = ({ scrollGesture }: { scrollGesture: Gestu
   const [selectedId, setSelectedId] = useState('app-9');
   const [count, setCount] = useState(19);
   return (
-    <View className="gap-4">
-      <AppText className="text-gray-500">Swipe in any direction, then release to select. Tap an icon to center it.</AppText>
+    <View className="gap-4 bg-white">
+      <AppText className="text-black">Swipe in any direction, then release to select. Tap an icon to center it.</AppText>
       <HoneycombPicker items={honeycombPreviewItems.slice(0, count)} selectedId={selectedId}
         onSelect={item => setSelectedId(item.id)} scrollGesture={scrollGesture}
-        renderItem={({ item }) => (
-          <View className="h-full w-full items-center justify-center" style={{ backgroundColor: item.color }}>
-            <item.Icon color="white" size={28} strokeWidth={2} />
+        renderItem={({ item, isSelected }) => (
+          <View className={`h-full w-full items-center justify-center ${isSelected ? 'bg-white' : 'bg-black'}`}>
+            <item.Icon color={isSelected ? 'black' : 'white'} size={28} strokeWidth={2} />
           </View>
         )} />
       <View className="flex-row flex-wrap justify-center gap-2">
         {[0, 1, 19].map(value => (
           <Pressable key={value} onPress={() => setCount(value)} accessibilityRole="button"
             accessibilityState={{ selected: count === value }}
-            className={`rounded-full px-4 py-2 ${count === value ? 'bg-slate-900' : 'bg-slate-100'}`}>
-            <AppText className={count === value ? 'text-white' : 'text-slate-700'}>{value} items</AppText>
+            className={`rounded-full border border-black px-4 py-2 ${count === value ? 'bg-black' : 'bg-white'}`}>
+            <AppText className={count === value ? 'text-white' : 'text-black'}>{value} items</AppText>
           </Pressable>
         ))}
         <Pressable accessibilityRole="button" onPress={() => setSelectedId('app-0')}
-          className="rounded-full bg-slate-100 px-4 py-2">
-          <AppText>Choose Health</AppText>
+          className="rounded-full border border-black bg-white px-4 py-2">
+          <AppText className="text-black">Choose Health</AppText>
         </Pressable>
       </View>
     </View>

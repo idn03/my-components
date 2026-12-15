@@ -39,9 +39,9 @@ export const HoneycombBubble = ({
       onAccessibilityAction={event => {
         if (!item.disabled && event.nativeEvent.actionName === 'activate') onSelect();
       }}
-      className={`absolute items-center justify-center overflow-hidden rounded-full border-2 ${
-        selected ? 'border-white bg-slate-700' : 'border-transparent bg-slate-800'
-      } ${item.disabled ? 'opacity-30' : 'opacity-100'}`}
+      className={`absolute items-center justify-center overflow-hidden rounded-full border-white bg-black ${
+        selected ? 'border-4' : 'border-2'
+      } ${item.disabled ? 'border-dashed' : 'border-solid'}`}
       style={[{ width: size, height: size, left: (width - size) / 2, top: (height - size) / 2 }, animatedStyle]}>
       <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
         className="h-full w-full items-center justify-center">

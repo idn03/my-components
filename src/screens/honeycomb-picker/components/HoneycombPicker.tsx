@@ -36,9 +36,9 @@ export const HoneycombPicker = <T extends HoneycombItem>({
   });
 
   return (
-    <View className="gap-3">
+    <View className="gap-3 bg-white">
       <GestureDetector gesture={gesture} touchAction="none">
-        <View className="h-[360px] overflow-hidden rounded-3xl bg-slate-950" style={style}
+        <View className="h-[360px] overflow-hidden rounded-3xl bg-black" style={style}
           onLayout={event => {
             const { width, height } = event.nativeEvent.layout;
             setLayout(previous => previous.width === width && previous.height === height ? previous : { width, height });
@@ -50,11 +50,11 @@ export const HoneycombPicker = <T extends HoneycombItem>({
             </HoneycombBubble>
           ))}
           {!items.length && <View className="flex-1 items-center justify-center">
-            <Text className="text-sm text-slate-400">No items available</Text>
+            <Text className="text-sm text-white">No items available</Text>
           </View>}
         </View>
       </GestureDetector>
-      <Text accessibilityLiveRegion="polite" className="text-center text-base font-semibold text-slate-700">
+      <Text accessibilityLiveRegion="polite" className="text-center text-base font-semibold text-black">
         {selectedItem?.label ?? 'No selection available'}
       </Text>
     </View>
