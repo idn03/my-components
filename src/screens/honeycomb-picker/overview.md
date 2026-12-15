@@ -2,7 +2,7 @@
 
 `HoneycombPicker` displays circular items in a watch-inspired honeycomb grid. Drag in any direction and release to center and select the nearest enabled item, or tap an icon to select it directly. The selected item's label appears below the grid. Selection does not automatically open a screen or trigger another action.
 
-Items shrink away from the center. The selected bubble is 8 points larger than `itemSize` (72 by default) and uses `shadow-sm`. Disabled items have dashed borders and cannot be selected. Reduced motion disables distance-based scaling and spring animation; labeled bubbles support screen-reader activation.
+Items shrink away from the center. The selected bubble is 8 points larger than `itemSize` (72 by default) and uses `shadow-sm`. Disabled items have dashed borders and cannot be selected. Selection colors crossfade over 250 ms on both the old and new item. Reduced motion disables the crossfade, distance-based scaling, and spring animation; labeled bubbles support screen-reader activation.
 
 ## Usage
 
@@ -39,13 +39,14 @@ export const Example = () => {
 };
 ```
 
-Each `HoneycombBubble` contains an icon supplied through `renderItem`. The preview uses Lucide icons to simulate app icons; replace them or customize their appearance to suit your project. Keep this content decorative: the bubble handles selection and accessibility.
+Each `HoneycombBubble` contains an icon supplied through `renderItem`. The preview uses Lucide icons to simulate app icons; replace them or customize their appearance to suit your project. Keep this content decorative: the bubble handles selection and accessibility. Both selected and unselected render variants stay mounted for the crossfade, so keep renderItem free of side effects and avoid nested controls. Use an opaque background for each variant when changing icon colors.
 
 Omit `selectedId` for internal selection. Invalid or disabled IDs fall back to the first enabled item without calling `onSelect`. The callback runs only for user selection changes, not on mount or external updates. Use unique IDs and moderate lists: every item is mounted, without virtualization.
 
 ## Structure and customization
 
 - [HoneycombPicker.tsx](components/HoneycombPicker.tsx) manages selection, viewport measurement, empty states, and the selected label.
+- [HoneycombBubbleContent.tsx](components/HoneycombBubbleContent.tsx) crossfades the selected visual over the unselected visual, resuming from the current opacity when selection changes quickly.
 - [HoneycombBubble.tsx](components/HoneycombBubble.tsx) renders each accessible bubble with distance-based scaling, selection styling, and clipped icon content. Keep `shadow-none` on unselected items so NativeWind initializes its variable provider before switching to `shadow-sm`.
 - [use-honeycomb-gesture.ts](hooks/use-honeycomb-gesture.ts) handles dragging, bounds, snapping, cancellation, and tap hit areas.
 - [honeycomb-geometry.ts](helpers/honeycomb-geometry.ts) contains pure layout, nearest-item, scale, and diameter calculations.

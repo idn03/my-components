@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
 import Animated, { type SharedValue, useAnimatedStyle, useReducedMotion } from 'react-native-reanimated';
 import { bubbleScale, bubbleSize } from '../helpers/honeycomb-geometry';
 import type { HoneycombItem, HoneycombPoint } from '../helpers/honeycomb-types';
+import { HoneycombBubbleContent } from './HoneycombBubbleContent';
 
 interface HoneycombBubbleProps {
   item: HoneycombItem;
@@ -15,11 +15,11 @@ interface HoneycombBubbleProps {
   selected: boolean;
   inverted: boolean;
   onSelect: () => void;
-  children: ReactNode;
+  renderContent: (isSelected: boolean) => ReactNode;
 }
 
 export const HoneycombBubble = ({
-  item, point, size, width, height, x, y, selected, inverted, onSelect, children,
+  item, point, size, width, height, x, y, selected, inverted, onSelect, renderContent,
 }: HoneycombBubbleProps) => {
   const reducedMotion = useReducedMotion();
   const diameter = bubbleSize(size, selected);
@@ -48,10 +48,7 @@ export const HoneycombBubble = ({
         selected ? 'border-4 shadow-sm' : 'border-2 shadow-none'
       } ${item.disabled ? 'border-dashed' : 'border-solid'}`}
       style={[{ width: diameter, height: diameter, left: (width - diameter) / 2, top: (height - diameter) / 2 }, animatedStyle]}>
-      <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-        className="h-full w-full items-center justify-center overflow-hidden rounded-full">
-        {children}
-      </View>
+      <HoneycombBubbleContent selected={selected} renderContent={renderContent} />
     </Animated.View>
   );
 };

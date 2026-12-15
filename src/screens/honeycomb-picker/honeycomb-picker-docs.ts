@@ -40,7 +40,7 @@ export const honeycombPickerProps: ComponentPropInfo[] = [
   { name: 'items', type: 'readonly T[]', description: 'Items with unique id, label, and optional disabled. Additional fields are passed to renderItem and onSelect.' },
   { name: 'selectedId', type: 'string', description: 'Controlled selection. Omit for internal selection. Invalid or disabled IDs fall back to the first enabled item without emitting onSelect.' },
   { name: 'onSelect', type: '(item: T) => void', description: 'Called once for a user selection change, including screen-reader activation. Not called on mount or external updates.' },
-  { name: 'renderItem', type: '({ item: T, isSelected: boolean }) => ReactNode', description: 'Decorative content inside the circular item. Do not add nested touch controls.' },
+  { name: 'renderItem', type: '({ item: T, isSelected: boolean }) => ReactNode', description: 'Decorative content rendered in both selection states for a 250 ms crossfade. Keep rendering free of side effects and use opaque backgrounds when switching icon colors. Do not add nested touch controls.' },
   { name: 'itemSize', type: 'number', defaultValue: '64', description: 'Base bubble diameter in points, clamped to at least 44. The selected bubble is 8 points larger and has a small shadow. Bubbles shrink away from the center.' },
   { name: 'inverted', type: 'boolean', defaultValue: 'false', description: 'Swap the black and white grid background, bubble borders, and empty-state text. The surrounding area stays white with a black selection label. Match the icon colors in renderItem; the preview demonstrates this inverted palette.' },
   { name: 'gap', type: 'number', defaultValue: '12', description: 'Nonnegative spacing between neighboring full-size bubbles.' },

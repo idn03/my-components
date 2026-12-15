@@ -45,9 +45,8 @@ export const HoneycombPicker = <T extends HoneycombItem>({
           }}>
           {layout.width > 0 && items.map((item, index) => (
             <HoneycombBubble key={item.id} item={item} point={points[index]} size={size} inverted={inverted}
-              {...layout} x={x} y={y} selected={selectedIndex === index} onSelect={() => select(index)}>
-              {renderItem({ item, isSelected: selectedIndex === index })}
-            </HoneycombBubble>
+              {...layout} x={x} y={y} selected={selectedIndex === index} onSelect={() => select(index)}
+              renderContent={isSelected => renderItem({ item, isSelected })} />
           ))}
           {!items.length && <View className="flex-1 items-center justify-center">
             <Text className={`text-sm ${inverted ? 'text-black' : 'text-white'}`}>No items available</Text>

@@ -20,7 +20,7 @@ export const HoneycombPickerScreen = () => {
         Replace the icons or customize their appearance through renderItem to suit your project.
         Release a drag to select the nearest enabled item. Tapping an icon centers it.
         Selection never launches an action automatically. Disabled items stay visible but cannot be selected.
-        Reduced motion disables scaling and spring animation. Screen readers can activate labeled items.
+        Selection colors crossfade over 250 ms on both items. Reduced motion disables the crossfade, scaling, and spring animation. Screen readers can activate labeled items.
         Keep renderItem decorative; the picker supplies selection and accessibility.
         Use unique item IDs and moderate lists: every item is mounted, without virtualization.
       </AppText>}
