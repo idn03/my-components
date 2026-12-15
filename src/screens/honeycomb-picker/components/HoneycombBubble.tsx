@@ -33,6 +33,7 @@ export const HoneycombBubble = ({
       ],
     };
   });
+  // Both shadow classes initialize NativeWind's variable provider on the first render.
   return (
     <Animated.View accessible accessibilityRole="button" accessibilityLabel={item.label}
       accessibilityState={{ selected, disabled: !!item.disabled }}
@@ -44,7 +45,7 @@ export const HoneycombBubble = ({
       className={`absolute items-center justify-center rounded-full ${
         inverted ? 'border-black bg-white' : 'border-white bg-black'
       } ${
-        selected ? 'border-4 shadow-sm' : 'border-2'
+        selected ? 'border-4 shadow-sm' : 'border-2 shadow-none'
       } ${item.disabled ? 'border-dashed' : 'border-solid'}`}
       style={[{ width: diameter, height: diameter, left: (width - diameter) / 2, top: (height - diameter) / 2 }, animatedStyle]}>
       <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
