@@ -13,12 +13,13 @@ interface HoneycombBubbleProps {
   x: SharedValue<number>;
   y: SharedValue<number>;
   selected: boolean;
+  inverted: boolean;
   onSelect: () => void;
   children: ReactNode;
 }
 
 export const HoneycombBubble = ({
-  item, point, size, width, height, x, y, selected, onSelect, children,
+  item, point, size, width, height, x, y, selected, inverted, onSelect, children,
 }: HoneycombBubbleProps) => {
   const reducedMotion = useReducedMotion();
   const animatedStyle = useAnimatedStyle(() => {
@@ -39,7 +40,9 @@ export const HoneycombBubble = ({
       onAccessibilityAction={event => {
         if (!item.disabled && event.nativeEvent.actionName === 'activate') onSelect();
       }}
-      className={`absolute items-center justify-center overflow-hidden rounded-full border-white bg-black ${
+      className={`absolute items-center justify-center overflow-hidden rounded-full ${
+        inverted ? 'border-black bg-white' : 'border-white bg-black'
+      } ${
         selected ? 'border-4' : 'border-2'
       } ${item.disabled ? 'border-dashed' : 'border-solid'}`}
       style={[{ width: size, height: size, left: (width - size) / 2, top: (height - size) / 2 }, animatedStyle]}>

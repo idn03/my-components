@@ -21,6 +21,7 @@ export interface HoneycombPickerProps<T extends HoneycombItem> {
   renderItem: (info: { item: T; isSelected: boolean }) => ReactNode;
   itemSize?: number;
   gap?: number;
+  inverted?: boolean;
   style?: StyleProp<ViewStyle>;
   /** The enclosing ScrollView's Native gesture, so dragging the picker takes priority. */
   scrollGesture?: GestureType;

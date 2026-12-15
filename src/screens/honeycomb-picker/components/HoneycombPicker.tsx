@@ -7,7 +7,7 @@ import { useHoneycombGesture } from '../hooks/use-honeycomb-gesture';
 import { HoneycombBubble } from './HoneycombBubble';
 
 export const HoneycombPicker = <T extends HoneycombItem>({
-  items, selectedId, onSelect, renderItem, itemSize = 64, gap = 12, style, scrollGesture,
+  items, selectedId, onSelect, renderItem, itemSize = 64, gap = 12, inverted = false, style, scrollGesture,
 }: HoneycombPickerProps<T>) => {
   const [layout, setLayout] = useState({ width: 0, height: 0 });
   const [internalId, setInternalId] = useState<string>();
@@ -36,25 +36,25 @@ export const HoneycombPicker = <T extends HoneycombItem>({
   });
 
   return (
-    <View className="gap-3 bg-white">
+    <View className={`gap-3 ${inverted ? 'bg-black' : 'bg-white'}`}>
       <GestureDetector gesture={gesture} touchAction="none">
-        <View className="h-[360px] overflow-hidden rounded-3xl bg-black" style={style}
+        <View className={`h-[360px] overflow-hidden rounded-3xl ${inverted ? 'bg-white' : 'bg-black'}`} style={style}
           onLayout={event => {
             const { width, height } = event.nativeEvent.layout;
             setLayout(previous => previous.width === width && previous.height === height ? previous : { width, height });
           }}>
           {layout.width > 0 && items.map((item, index) => (
-            <HoneycombBubble key={item.id} item={item} point={points[index]} size={size}
+            <HoneycombBubble key={item.id} item={item} point={points[index]} size={size} inverted={inverted}
               {...layout} x={x} y={y} selected={selectedIndex === index} onSelect={() => select(index)}>
               {renderItem({ item, isSelected: selectedIndex === index })}
             </HoneycombBubble>
           ))}
           {!items.length && <View className="flex-1 items-center justify-center">
-            <Text className="text-sm text-white">No items available</Text>
+            <Text className={`text-sm ${inverted ? 'text-black' : 'text-white'}`}>No items available</Text>
           </View>}
         </View>
       </GestureDetector>
-      <Text accessibilityLiveRegion="polite" className="text-center text-base font-semibold text-black">
+      <Text accessibilityLiveRegion="polite" className={`text-center text-base font-semibold ${inverted ? 'text-white' : 'text-black'}`}>
         {selectedItem?.label ?? 'No selection available'}
       </Text>
     </View>

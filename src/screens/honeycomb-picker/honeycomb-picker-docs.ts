@@ -42,6 +42,7 @@ export const honeycombPickerProps: ComponentPropInfo[] = [
   { name: 'onSelect', type: '(item: T) => void', description: 'Called once for a user selection change, including screen-reader activation. Not called on mount or external updates.' },
   { name: 'renderItem', type: '({ item: T, isSelected: boolean }) => ReactNode', description: 'Decorative content inside the circular item. Do not add nested touch controls.' },
   { name: 'itemSize', type: 'number', defaultValue: '64', description: 'Maximum bubble diameter in points, clamped to at least 44. Bubbles shrink away from the center.' },
+  { name: 'inverted', type: 'boolean', defaultValue: 'false', description: 'Swap the black and white backgrounds, borders, and labels. Match the icon colors in renderItem; the preview demonstrates this inverted palette.' },
   { name: 'gap', type: 'number', defaultValue: '12', description: 'Nonnegative spacing between neighboring full-size bubbles.' },
   { name: 'style', type: 'StyleProp<ViewStyle>', description: 'Style of the clipped grid viewport. Its default height is 360; its width follows its parent.' },
   { name: 'scrollGesture', type: 'GestureType', description: 'Native gesture wrapping the parent ScrollView. Ensures two-dimensional panning takes precedence over page scrolling.' },
