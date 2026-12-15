@@ -82,5 +82,12 @@
     "href": "/scrolling-number",
     "description": "A number that animates with a vertical scrolling effect as it appears.",
     "keywords": ["number", "scrolling", "vertical", "animation", "counter", "appear"]
+  },
+  {
+    "id": "honeycomb-picker",
+    "name": "Honeycomb Picker",
+    "href": "/honeycomb-picker",
+    "description": "A watch-inspired honeycomb grid for selecting circular items by swiping in any direction.",
+    "keywords": ["honeycomb", "picker", "watch", "bubble", "grid", "swipe", "select"]
   }
 ]
