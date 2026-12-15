@@ -1,6 +1,6 @@
 # Daily React Native recommendations
 
-Every day at **09:00 Vietnam time (02:00 UTC)**, GitHub Actions asks OpenCode for three reusable React Native component ideas. OpenCode reads the [component catalog](../src/shared/component-catalog.json), prior reports on `main`, and recent reviewer feedback. Each idea includes a use case, a reason it fits the collection, implementation notes, and sources.
+GitHub Actions schedules generation at **09:00 Vietnam time (02:00 UTC)**, with backup attempts at **09:20 and 09:40**. GitHub may delay or drop scheduled runs; these times are not guaranteed. Each run asks OpenCode for three reusable React Native component ideas. OpenCode reads the [component catalog](../src/shared/component-catalog.json), prior reports on `main`, and recent reviewer feedback. Each idea includes a use case, a reason it fits the collection, implementation notes, and sources.
 
 ## Enable the workflow
 
@@ -9,6 +9,8 @@ Every day at **09:00 Vietnam time (02:00 UTC)**, GitHub Actions asks OpenCode fo
 3. Under **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests**. The workflow requests write access to repository contents and pull requests.
 
 ## Run and review
+
+Scheduled attempts skip generation if a recommendation PR already exists for today's Vietnam date, including merged or closed PRs. Workflow concurrency serializes attempts so backups check after the preceding run finishes. If an attempt fails before creating a PR, a later scheduled attempt can retry. Manual runs always allow refreshing a report. All scheduling and generation run on GitHub Actions; no local machine is required.
 
 To run it manually, open **Actions → Daily component recommendations → Run workflow** and select `main`. Leave `recommendation_date` empty to use today's date in Vietnam, or enter a date as `YYYY-MM-DD` to refresh that report.
 

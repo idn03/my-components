@@ -1,25 +1,46 @@
 name: Daily component recommendations
-
 on:
   schedule:
-    - cron: "0 2 * * *"
+    - cron: "0,20,40 2 * * *"
   workflow_dispatch:
     inputs:
       recommendation_date:
         description: Date for the recommendation file (YYYY-MM-DD)
         required: false
         type: string
-
 permissions:
   contents: write
   pull-requests: write
-
 concurrency:
   group: daily-component-recommendations
   cancel-in-progress: false
-
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      needed: ${{ steps.check.outputs.needed }}
+    steps:
+      - name: Skip scheduled generation when today's PR already exists
+        id: check
+        uses: actions/github-script@v7
+        with:
+          script: |
+            if (context.eventName !== 'schedule') {
+              core.setOutput('needed', 'true');
+              return;
+            }
+            const date = new Intl.DateTimeFormat('en-CA', {
+              timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit',
+            }).format(new Date());
+            const { data } = await github.rest.pulls.list({
+              ...context.repo, state: 'all', base: 'main',
+              head: `${context.repo.owner}:agent/daily-recommendations-${date}`,
+            });
+            core.setOutput('needed', String(data.length === 0));
+            core.info(data.length ? `Skipping: PR already exists for ${date}` : `Generating for ${date}`);
   recommend:
+    needs: check
+    if: needs.check.outputs.needed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -28,7 +49,6 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -63,37 +83,7 @@ jobs:
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           RECOMMENDATION_DATE: ${{ steps.date.outputs.value }}
-        run: |
-          if [ -z "$NVIDIA_API_KEY" ]; then
-            echo "NVIDIA_API_KEY is not configured as a repository Actions secret" >&2
-            exit 1
-          fi
-          output="recommendations/$RECOMMENDATION_DATE.md"
-          models=(
-            "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
-            "nvidia/nvidia/nemotron-3-ultra-550b-a55b"
-            "nvidia/poolside/laguna-xs-2.1"
-          )
-          for model in "${models[@]}"; do
-            git reset --hard HEAD
-            git clean -fd
-            echo "Trying $model"
-            prompt="$(cat .github/prompts/daily-recommendations.md)
-
-          Recommendation date: $RECOMMENDATION_DATE
-          Required output file: $output
-          Reviewer preference data (JSON): $(cat "$RUNNER_TEMP/recommendation-feedback.json")"
-            if timeout 12m opencode run --auto --model "$model" "$prompt"; then
-              if [ -s "$output" ]; then
-                exit 0
-              fi
-              echo "$model did not create $output; trying the next model"
-            else
-              echo "$model failed; trying the next model"
-            fi
-          done
-          echo "No model produced the recommendation file" >&2
-          exit 1
+        run: bash .github/scripts/generate-recommendations.sh
 
       - name: Validate recommendations and write scope
         env:
@@ -107,35 +97,7 @@ jobs:
             echo "$unexpected" >&2
             exit 1
           fi
-          node - "$output" <<'NODE'
-          const fs = require('node:fs');
-          const file = process.argv[2];
-          const content = fs.readFileSync(file, 'utf8');
-          const recommendations = [...content.matchAll(/^### Recommendation ([1-3]): (.+)$/gm)];
-          const errors = [];
-          if (!/^## Feedback considered\n\s*\S/m.test(content) ||
-              !content.split('## Feedback considered')[1]?.split('### Recommendation')[0].trim()) {
-            errors.push('Describe the feedback considered before the recommendations.');
-          }
-          if (recommendations.length !== 3 || recommendations.some((item, index) => item[1] !== String(index + 1))) {
-            errors.push('Expected exactly three numbered recommendation headings.');
-          }
-          const names = recommendations.map(item => item[2].trim().toLowerCase());
-          if (new Set(names).size !== names.length) errors.push('Recommendation names must be distinct.');
-          if (!content.startsWith(`# React Native component recommendations — ${file.split('/').at(-1).slice(0, 10)}`)) {
-            errors.push('The document title must include the recommendation date.');
-          }
-          const sections = recommendations.map((item, index) =>
-            content.slice(item.index, recommendations[index + 1]?.index ?? content.length));
-          if (sections.some(section => !/^- \*\*Sources:\*\*.*https?:\/\//m.test(section))) {
-            errors.push('Each recommendation must include source links.');
-          }
-          if (errors.length) {
-            console.error(errors.join('\n'));
-            process.exit(1);
-          }
-          console.log(`Validated three sourced recommendations in ${file}`);
-          NODE
+          node .github/scripts/validate-recommendations.cjs "$output"
 
       - name: Create recommendation pull request
         uses: peter-evans/create-pull-request@v7

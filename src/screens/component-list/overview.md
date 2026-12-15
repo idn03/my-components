@@ -16,3 +16,4 @@ The Component List screen is a catalog of reusable UI components in the app. Use
 - **Arc Picker** — A curved selector for choosing an option by pressing and swiping up or down through the list.
 - **Ring Chart** — A circular health overview made of colorful icon segments arranged around a central score.
 - **Scrolling Number** — A number that animates with a vertical scrolling effect as it appears.
+- **Honeycomb Picker** — A watch-inspired honeycomb grid for selecting circular items by swiping in any direction.
