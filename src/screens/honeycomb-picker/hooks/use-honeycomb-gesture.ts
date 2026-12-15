@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Gesture, type GestureType } from 'react-native-gesture-handler';
 import { cancelAnimation, useSharedValue, useReducedMotion, withSpring } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { bubbleScale, clampOffset, nearestEnabledPoint } from '../helpers/honeycomb-geometry';
+import { bubbleScale, bubbleSize, clampOffset, nearestEnabledPoint } from '../helpers/honeycomb-geometry';
 import type { HoneycombPoint } from '../helpers/honeycomb-types';
 
 interface Options {
@@ -76,7 +76,8 @@ export const useHoneycombGesture = ({
     if (index < 0) return;
     const point = points[index];
     const scale = reducedMotion ? 1 : bubbleScale(Math.hypot(point.x + x.value, point.y + y.value), Math.min(width, height) / 2);
-    if (Math.hypot(point.x - localX, point.y - localY) > size * scale / 2) return;
+    const diameter = bubbleSize(size, index === selectedIndex);
+    if (Math.hypot(point.x - localX, point.y - localY) > diameter * scale / 2) return;
     scheduleOnRN(select, index);
   });
   if (scrollGesture) pan.blocksExternalGesture(scrollGesture);
