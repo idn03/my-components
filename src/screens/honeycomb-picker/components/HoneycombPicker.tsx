@@ -36,7 +36,7 @@ export const HoneycombPicker = <T extends HoneycombItem>({
   });
 
   return (
-    <View className={`gap-3 ${inverted ? 'bg-black' : 'bg-white'}`}>
+    <View className="gap-3 bg-white">
       <GestureDetector gesture={gesture} touchAction="none">
         <View className={`h-[360px] overflow-hidden rounded-3xl ${inverted ? 'bg-white' : 'bg-black'}`} style={style}
           onLayout={event => {
@@ -54,7 +54,7 @@ export const HoneycombPicker = <T extends HoneycombItem>({
           </View>}
         </View>
       </GestureDetector>
-      <Text accessibilityLiveRegion="polite" className={`text-center text-base font-semibold ${inverted ? 'text-white' : 'text-black'}`}>
+      <Text accessibilityLiveRegion="polite" className="text-center text-base font-semibold text-black">
         {selectedItem?.label ?? 'No selection available'}
       </Text>
     </View>
