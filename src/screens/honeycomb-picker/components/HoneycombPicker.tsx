@@ -7,13 +7,13 @@ import { useHoneycombGesture } from '../hooks/use-honeycomb-gesture';
 import { HoneycombBubble } from './HoneycombBubble';
 
 export const HoneycombPicker = <T extends HoneycombItem>({
-  items, selectedId, onSelect, renderItem, itemSize = 64, gap = 12, inverted = false, style, scrollGesture,
+  items, selectedId, onSelect, renderItem, itemSize = 64, gap = 8, inverted = false, style, scrollGesture,
 }: HoneycombPickerProps<T>) => {
   const [layout, setLayout] = useState({ width: 0, height: 0 });
   const [internalId, setInternalId] = useState<string>();
   const [selectionVersion, setSelectionVersion] = useState(0);
   const size = Number.isFinite(itemSize) ? Math.max(44, itemSize) : 64;
-  const spacing = Number.isFinite(gap) ? Math.max(0, gap) : 12;
+  const spacing = Number.isFinite(gap) ? Math.max(0, gap) : 8;
   const points = useMemo(() => createHoneycombPoints(items, size, spacing), [items, size, spacing]);
   const requestedId = selectedId ?? internalId;
   const requestedIndex = items.findIndex(item => item.id === requestedId && !item.disabled);
