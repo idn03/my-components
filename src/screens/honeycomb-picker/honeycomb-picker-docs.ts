@@ -2,15 +2,15 @@ import type { ComponentPropInfo, ComponentUsageExample } from '@/src/shared/comp
 
 export const usage: ComponentUsageExample[] = [
   {
-    description: 'Copy the honeycomb-picker components, hooks, and helpers folders. Configure Gesture Handler and Reanimated in the host app.',
+    description: 'Each HoneycombBubble contains an icon supplied through renderItem. The preview uses Lucide icons to simulate app icons; replace them or adjust their appearance to suit your project. Copy the components, hooks, and helpers folders and configure Gesture Handler and Reanimated in the host app.',
     code: `import { useState } from 'react';
-import { Text } from 'react-native';
+import { Heart, Music, Sun } from 'lucide-react-native';
 import { HoneycombPicker } from './components/HoneycombPicker';
 
 const items = [
-  { id: 'music', label: 'Music', emoji: '🎵' },
-  { id: 'health', label: 'Health', emoji: '❤️' },
-  { id: 'weather', label: 'Weather', emoji: '☀️' },
+  { id: 'music', label: 'Music', Icon: Music },
+  { id: 'health', label: 'Health', Icon: Heart },
+  { id: 'weather', label: 'Weather', Icon: Sun },
 ];
 
 export const Example = () => {
@@ -18,7 +18,7 @@ export const Example = () => {
   return (
     <HoneycombPicker items={items} selectedId={selectedId}
       onSelect={item => setSelectedId(item.id)}
-      renderItem={({ item }) => <Text>{item.emoji}</Text>}
+      renderItem={({ item }) => <item.Icon color="white" size={28} />}
       itemSize={64} gap={12} style={{ height: 360 }} />
   );
 };`,

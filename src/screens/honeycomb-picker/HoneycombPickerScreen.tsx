@@ -16,6 +16,8 @@ export const HoneycombPickerScreen = () => {
         { name: 'React Native Worklets', version: '0.10.1' },
       ]}
       notes={<AppText>
+        Each HoneycombBubble contains an icon. This preview uses Lucide icons to simulate app icons.
+        Replace the icons or customize their appearance through renderItem to suit your project.
         Release a drag to select the nearest enabled item. Tapping an icon centers it.
         Selection never launches an action automatically. Disabled items stay visible but cannot be selected.
         Reduced motion disables scaling and spring animation. Screen readers can activate labeled items.
