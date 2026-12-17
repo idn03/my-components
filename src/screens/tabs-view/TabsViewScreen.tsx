@@ -44,9 +44,10 @@ export const TabsViewScreen = () => (
     ]}
     notes={(
       <AppText>
-        Give TabView a parent with a bounded height. Tabs scroll horizontally when they
-        do not fit. This preview starts on Message, matching reference style 5.
-        Native paging requires iOS or Android.
+        {`Give TabView a parent with a bounded height.
+Tabs scroll horizontally when they do not fit.
+This preview starts on Message, matching reference style 5.
+Native paging requires iOS or Android.`}
       </AppText>
     )}
   />

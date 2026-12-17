@@ -73,9 +73,9 @@ export const FloatingNavigatorScreen = () => {
         dependencies={dependencies}
         notes={(
           <AppText>
-            A compact floating menu for quick access to Home, Explore, Messages, Profile,
-            and Settings. Tap the button to open it, then choose a destination to try the
-            temporary screens. Tap the backdrop or the button again to close the menu.
+            {`A compact floating menu for quick access to Home, Explore, Messages, Profile, and Settings.
+Tap the button to open it, then choose a destination to try the temporary screens.
+Tap the backdrop or the button again to close the menu.`}
           </AppText>
         )}
       />
