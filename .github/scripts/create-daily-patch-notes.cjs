@@ -7,6 +7,16 @@ function vietnamDate(now = new Date()) {
   return `${value.year}-${value.month}-${value.day}`;
 }
 
+function scheduledDate(now = new Date()) {
+  const date = vietnamDate(now);
+  const hour = Number(new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', hourCycle: 'h23',
+  }).format(now));
+  // A delayed 22:00 run may start after midnight. Use the most recent 22:00 slot.
+  return hour >= 22 ? date :
+    new Date(Date.parse(`${date}T00:00:00Z`) - 86400000).toISOString().slice(0, 10);
+}
+
 function parseDate(value) {
   const parsed = /^\d{4}-\d{2}-\d{2}$/.test(value) ? Date.parse(`${value}T00:00:00Z`) : NaN;
   if (Number.isNaN(parsed) || new Date(parsed).toISOString().slice(0, 10) !== value) {
@@ -38,7 +48,8 @@ function patchNotes(commits) {
 }
 
 module.exports = async function createDailyPatchNotes({ github, context, core }, now = new Date()) {
-  const date = parseDate(process.env.REQUESTED_DATE || vietnamDate(now));
+  const date = parseDate(process.env.REQUESTED_DATE ||
+    (context.eventName === 'schedule' ? scheduledDate(now) : vietnamDate(now)));
   const { branch, title } = branchAndTitle(date);
   const repo = context.repo;
 
@@ -74,6 +85,7 @@ module.exports = async function createDailyPatchNotes({ github, context, core },
 };
 
 module.exports.vietnamDate = vietnamDate;
+module.exports.scheduledDate = scheduledDate;
 module.exports.parseDate = parseDate;
 module.exports.branchAndTitle = branchAndTitle;
 module.exports.patchNotes = patchNotes;
