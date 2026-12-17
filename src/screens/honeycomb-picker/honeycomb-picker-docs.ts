@@ -2,7 +2,9 @@ import type { ComponentPropInfo, ComponentUsageExample } from '@/src/shared/comp
 
 export const usage: ComponentUsageExample[] = [
   {
-    description: 'Each HoneycombBubble contains an icon supplied through renderItem. The preview uses Lucide icons to simulate app icons; replace them or adjust their appearance to suit your project. Copy the components, hooks, and helpers folders and configure Gesture Handler and Reanimated in the host app.',
+    description: `Each HoneycombBubble contains an icon supplied through renderItem.
+The preview uses Lucide icons to simulate app icons; replace them or adjust their appearance to suit your project.
+Copy the components, hooks, and helpers folders and configure Gesture Handler and Reanimated in the host app.`,
     code: `import { useState } from 'react';
 import { Heart, Music, Sun } from 'lucide-react-native';
 import { HoneycombPicker } from './components/HoneycombPicker';
@@ -24,7 +26,8 @@ export const Example = () => {
 };`,
   },
   {
-    description: 'Inside a ScrollView, share its Native gesture so the picker owns drags that begin within its bounds. Use a React Native ScrollView, not an already wrapped Gesture Handler ScrollView.',
+    description: `Inside a ScrollView, share its Native gesture so the picker owns drags that begin within its bounds.
+Use a React Native ScrollView, not an already wrapped Gesture Handler ScrollView.`,
     code: `const scrollGesture = useMemo(() => Gesture.Native(), []);
 
 <GestureDetector gesture={scrollGesture}>

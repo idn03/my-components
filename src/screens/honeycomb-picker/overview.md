@@ -51,7 +51,7 @@ Omit `selectedId` for internal selection. Invalid or disabled IDs fall back to t
 - [use-honeycomb-gesture.ts](hooks/use-honeycomb-gesture.ts) handles dragging, bounds, snapping, cancellation, and tap hit areas.
 - [honeycomb-geometry.ts](helpers/honeycomb-geometry.ts) contains pure layout, nearest-item, scale, and diameter calculations.
 - [honeycomb-types.ts](helpers/honeycomb-types.ts) defines the generic item and component props.
-- [HoneycombPickerPreview.tsx](components/HoneycombPickerPreview.tsx) shows 15 items with a white grid, black icons and borders, and a black selected item with a white icon. It has no auxiliary buttons or instruction text.
+- [HoneycombPickerPreview.tsx](components/HoneycombPickerPreview.tsx) shows 20 items with a white grid, black icons and borders, and a black selected item with a white icon. It has no auxiliary buttons or instruction text.
 - [HoneycombPickerScreen.tsx](HoneycombPickerScreen.tsx) integrates the preview and shared documentation layout; [honeycomb-picker-docs.ts](honeycomb-picker-docs.ts) supplies usage examples and prop descriptions.
 
 Inside a scrolling screen, wrap a React Native `ScrollView` in a `GestureDetector` with a stable `Gesture.Native()` instance and pass that same instance as `scrollGesture`. This gives picker drags priority over page scrolling. Do not wrap an already gesture-enabled Gesture Handler `ScrollView` with another Native gesture.
