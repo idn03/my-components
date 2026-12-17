@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { Gesture, type GestureType } from 'react-native-gesture-handler';
-import { cancelAnimation, useSharedValue, useReducedMotion, withSpring } from 'react-native-reanimated';
+import { cancelAnimation, useSharedValue, withSpring } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { bubbleScale, bubbleSize, clampOffset, nearestEnabledPoint } from '../helpers/honeycomb-geometry';
+import { bubbleScaleFromSelection, bubbleSize, clampOffset, nearestEnabledPoint } from '../helpers/honeycomb-geometry';
 import type { HoneycombPoint } from '../helpers/honeycomb-types';
 
 interface Options {
@@ -12,14 +12,14 @@ interface Options {
   width: number;
   height: number;
   size: number;
+  spacing: number;
   select: (index: number) => void;
   scrollGesture?: GestureType;
 }
 
 export const useHoneycombGesture = ({
-  points, selectedIndex, selectionVersion, width, height, size, select, scrollGesture,
+  points, selectedIndex, selectionVersion, width, height, size, spacing, select, scrollGesture,
 }: Options) => {
-  const reducedMotion = useReducedMotion();
   const x = useSharedValue(0);
   const y = useSharedValue(0);
   const startX = useSharedValue(0);
@@ -75,7 +75,7 @@ export const useHoneycombGesture = ({
     const index = nearestEnabledPoint(points, localX, localY);
     if (index < 0) return;
     const point = points[index];
-    const scale = reducedMotion ? 1 : bubbleScale(Math.hypot(point.x + x.value, point.y + y.value), Math.min(width, height) / 2);
+    const scale = bubbleScaleFromSelection(point, points[selectedIndex], size + spacing);
     const diameter = bubbleSize(size, index === selectedIndex);
     if (Math.hypot(point.x - localX, point.y - localY) > diameter * scale / 2) return;
     scheduleOnRN(select, index);

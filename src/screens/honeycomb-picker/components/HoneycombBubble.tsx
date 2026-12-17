@@ -1,14 +1,16 @@
 import { useEffect, type ReactNode } from 'react';
 import Animated, { cancelAnimation, type SharedValue, useAnimatedStyle, useReducedMotion,
   useSharedValue, withTiming } from 'react-native-reanimated';
-import { bubbleScale, bubbleSize } from '../helpers/honeycomb-geometry';
+import { bubbleScaleFromSelection, bubbleSize } from '../helpers/honeycomb-geometry';
 import type { HoneycombItem, HoneycombPoint } from '../helpers/honeycomb-types';
 import { HoneycombBubbleContent } from './HoneycombBubbleContent';
 
 interface HoneycombBubbleProps {
   item: HoneycombItem;
   point: HoneycombPoint;
+  selectedPoint?: HoneycombPoint;
   size: number;
+  spacing: number;
   width: number;
   height: number;
   x: SharedValue<number>;
@@ -20,17 +22,22 @@ interface HoneycombBubbleProps {
 }
 
 export const HoneycombBubble = ({
-  item, point, size, width, height, x, y, selected, inverted, onSelect, renderContent,
+  item, point, selectedPoint, size, spacing, width, height, x, y, selected, inverted, onSelect, renderContent,
 }: HoneycombBubbleProps) => {
   const reducedMotion = useReducedMotion();
   const progress = useSharedValue(selected ? 1 : 0);
+  const scale = useSharedValue(bubbleScaleFromSelection(point, selectedPoint, size + spacing));
   useEffect(() => {
     progress.value = reducedMotion ? Number(selected) : withTiming(Number(selected), { duration: 250 });
     return () => cancelAnimation(progress);
   }, [progress, reducedMotion, selected]);
+  const targetScale = bubbleScaleFromSelection(point, selectedPoint, size + spacing);
+  useEffect(() => {
+    scale.value = reducedMotion ? targetScale : withTiming(targetScale, { duration: 250 });
+    return () => cancelAnimation(scale);
+  }, [reducedMotion, scale, targetScale]);
   const animatedStyle = useAnimatedStyle(() => {
     const diameter = bubbleSize(size, progress.value);
-    const distance = Math.hypot(point.x + x.value, point.y + y.value);
     return {
       width: diameter,
       height: diameter,
@@ -40,7 +47,7 @@ export const HoneycombBubble = ({
       transform: [
         { translateX: point.x + x.value },
         { translateY: point.y + y.value },
-        { scale: reducedMotion ? 1 : bubbleScale(distance, Math.min(width, height) / 2) },
+        { scale: scale.value },
       ],
     };
   });

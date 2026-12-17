@@ -19,6 +19,7 @@ export const HoneycombPicker = <T extends HoneycombItem>({
   const requestedIndex = items.findIndex(item => item.id === requestedId && !item.disabled);
   const selectedIndex = requestedIndex >= 0 ? requestedIndex : items.findIndex(item => !item.disabled);
   const selectedItem = items[selectedIndex];
+  const selectedPoint = points[selectedIndex];
   const lastSelection = useRef(selectedItem?.id);
   lastSelection.current = selectedItem?.id;
   const select = (index: number) => {
@@ -32,7 +33,7 @@ export const HoneycombPicker = <T extends HoneycombItem>({
     }
   };
   const { gesture, x, y } = useHoneycombGesture({
-    points, selectedIndex, selectionVersion, ...layout, size, select, scrollGesture,
+    points, selectedIndex, selectionVersion, ...layout, size, spacing, select, scrollGesture,
   });
 
   return (
@@ -44,7 +45,8 @@ export const HoneycombPicker = <T extends HoneycombItem>({
             setLayout(previous => previous.width === width && previous.height === height ? previous : { width, height });
           }}>
           {layout.width > 0 && items.map((item, index) => (
-            <HoneycombBubble key={item.id} item={item} point={points[index]} size={size} inverted={inverted}
+            <HoneycombBubble key={item.id} item={item} point={points[index]} selectedPoint={selectedPoint}
+              size={size} spacing={spacing} inverted={inverted}
               {...layout} x={x} y={y} selected={selectedIndex === index} onSelect={() => select(index)}
               renderContent={isSelected => renderItem({ item, isSelected })} />
           ))}

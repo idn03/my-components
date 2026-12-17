@@ -35,6 +35,14 @@ export const bubbleScale = (distance: number, radius: number) => {
   return 1 - Math.min(1, distance / Math.max(1, radius)) * 0.45;
 };
 
+export const bubbleScaleFromSelection = (
+  point: HoneycombPoint, selectedPoint: HoneycombPoint | undefined, step: number,
+) => {
+  'worklet';
+  if (!selectedPoint) return 1;
+  return bubbleScale(Math.hypot(point.x - selectedPoint.x, point.y - selectedPoint.y), step * 3);
+};
+
 export const clampOffset = (value: number, min: number, max: number) => {
   'worklet';
   return Math.max(min, Math.min(max, value));
