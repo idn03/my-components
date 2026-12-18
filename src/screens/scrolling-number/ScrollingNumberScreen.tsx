@@ -13,10 +13,10 @@ export const ScrollingNumberScreen = () => (
     ]}
     notes={(
       <AppText>
-        Each digit completes a vertical revolution before settling into place, including zeros.
-        Reduced motion shows the final value immediately. Screen readers read the complete value
-        once instead of the individual animation frames. The digit reels use the app’s Nunito Bold
-        font and a fixed text size to keep each row aligned.
+        {`Each digit completes a vertical revolution before settling into place, including zeros.
+Reduced motion shows the final value immediately.
+Screen readers read the complete value once instead of the individual animation frames.
+The digit reels use the app’s Nunito Bold font and a fixed text size to keep each row aligned.`}
       </AppText>
     )}
   />

@@ -47,6 +47,12 @@ Have a React Native component you think others would find useful? You’re invit
 
 Repository changes use one dated branch per workday. See the [daily Git workflow](docs/git-workflow.md) and [GitHub ruleset setup](docs/github-ruleset-setup.md).
 
+### Daily patch notes PR
+
+At 22:00 Vietnam time, the [daily patch notes workflow](.github/workflows/daily-patch-notes.yml) looks for a pushed branch named like `17th-december-2026`. If that branch has changes against `main` and no open or merged PR, it creates a PR titled `Patch Notes 17th December 2026`. The `## Patch notes` section lists the branch's commit subjects. The workflow can also be run manually with an optional `YYYY-MM-DD` Vietnam date.
+
+Scheduled workflows run from `main`, so this automation starts after the workflow is merged there. GitHub may delay scheduled runs.
+
 ## Daily recommendations
 
 GitHub Actions can research three React Native component ideas each day and

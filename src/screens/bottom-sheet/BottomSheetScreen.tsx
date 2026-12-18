@@ -17,9 +17,9 @@ export const BottomSheetScreen = () => (
     notes={(
       <View className="gap-2">
         <AppText>
-          Dynamic sizing is on by default, so the sheet fits its content. Set
-          maxDynamicContentSize to cap its height. For exact heights, set
-          enableDynamicSizing to false and provide snapPoints.
+          {`Dynamic sizing is on by default, so the sheet fits its content.
+Set maxDynamicContentSize to cap its height.
+For exact heights, set enableDynamicSizing to false and provide snapPoints.`}
         </AppText>
         <AppText accessibilityRole="link" onPress={() => void Linking.openURL('https://gorhom.dev/react-native-bottom-sheet/dynamic-sizing')}
           className="text-[#355b43] underline">Gorhom: dynamic sizing guide</AppText>

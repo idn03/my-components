@@ -1,0 +1,34 @@
+name: Daily patch notes PR
+
+on:
+  schedule:
+    # 22:00 in Vietnam (UTC+7).
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Vietnam date to check (YYYY-MM-DD); defaults to today
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: daily-patch-notes-pr
+  cancel-in-progress: false
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out workflow script
+        uses: actions/checkout@v4
+      - name: Create PR for today's branch when needed
+        uses: actions/github-script@v7
+        env:
+          REQUESTED_DATE: ${{ inputs.date }}
+        with:
+          script: |
+            await require('./.github/scripts/create-daily-patch-notes.cjs')({ github, context, core });

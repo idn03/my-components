@@ -72,7 +72,10 @@ export const RingChartScreen = () => (
     ]}
     notes={(
       <AppText>
-        Segment lengths follow the supplied percentages, with gaps between segments. A total below 100% leaves a muted remainder ring; totals above 100% are scaled proportionally. Icons sit near the start of each segment without a badge or border, shrink to fit, and automatically switch between dark and white for contrast. Set iconColor to force one icon color across all segments.
+        {`Segment lengths follow the supplied percentages, with gaps between segments.
+A total below 100% leaves a muted remainder ring; totals above 100% are scaled proportionally.
+Icons sit near the start of each segment without a badge or border, shrink to fit, and automatically switch between dark and white for contrast.
+Set iconColor to force one icon color across all segments.`}
       </AppText>
     )}
   />

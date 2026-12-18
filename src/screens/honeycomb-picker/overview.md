@@ -2,7 +2,7 @@
 
 `HoneycombPicker` displays circular items in a watch-inspired honeycomb grid. Drag in any direction and release to center and select the nearest enabled item, or tap an icon to select it directly. The selected item's label appears below the grid. Selection does not automatically open a screen or trigger another action.
 
-Items shrink away from the center. The selected bubble is 8 points larger than `itemSize` (72 by default) and uses `shadow-sm`. Disabled items have dashed borders and cannot be selected. Selection colors, border width (2 to 4 points), and diameter transition together over 250 ms on both the old and new item. Reduced motion applies selection styling immediately and disables distance-based scaling and spring animation; labeled bubbles support screen-reader activation.
+Items shrink with their distance from the selected item, with nearby items larger than distant ones. The selected bubble is 8 points larger than `itemSize` (72 by default) and uses `shadow-sm`. Disabled items have dashed borders and cannot be selected. Selection colors, border width (2 to 4 points), diameter, and distance-based scale transition over 250 ms. Reduced motion applies selection styling and scale immediately; labeled bubbles support screen-reader activation.
 
 ## Usage
 
@@ -51,7 +51,7 @@ Omit `selectedId` for internal selection. Invalid or disabled IDs fall back to t
 - [use-honeycomb-gesture.ts](hooks/use-honeycomb-gesture.ts) handles dragging, bounds, snapping, cancellation, and tap hit areas.
 - [honeycomb-geometry.ts](helpers/honeycomb-geometry.ts) contains pure layout, nearest-item, scale, and diameter calculations.
 - [honeycomb-types.ts](helpers/honeycomb-types.ts) defines the generic item and component props.
-- [HoneycombPickerPreview.tsx](components/HoneycombPickerPreview.tsx) shows 15 items with a white grid, black icons and borders, and a black selected item with a white icon. It has no auxiliary buttons or instruction text.
+- [HoneycombPickerPreview.tsx](components/HoneycombPickerPreview.tsx) shows 20 items with a white grid, black icons and borders, and a black selected item with a white icon. It has no auxiliary buttons or instruction text.
 - [HoneycombPickerScreen.tsx](HoneycombPickerScreen.tsx) integrates the preview and shared documentation layout; [honeycomb-picker-docs.ts](honeycomb-picker-docs.ts) supplies usage examples and prop descriptions.
 
 Inside a scrolling screen, wrap a React Native `ScrollView` in a `GestureDetector` with a stable `Gesture.Native()` instance and pass that same instance as `scrollGesture`. This gives picker drags priority over page scrolling. Do not wrap an already gesture-enabled Gesture Handler `ScrollView` with another Native gesture.

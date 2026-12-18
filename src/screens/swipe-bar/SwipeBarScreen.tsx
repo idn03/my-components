@@ -34,9 +34,9 @@ export const SwipeBarScreen = () => (
     ]}
     notes={(
       <AppText>
-        SwipeBar is a visual interaction, not device security. The thumb returns to its starting position
-        after completion, with the same inset from the track edge as its starting position. Change resetKey
-        to enable a new swipe and clear the completed state.
+        {`SwipeBar is a visual interaction, not device security.
+The thumb returns to its starting position after completion, with the same inset from the track edge as its starting position.
+Change resetKey to enable a new swipe and clear the completed state.`}
       </AppText>
     )}
   />

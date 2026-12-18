@@ -72,10 +72,10 @@ export const AutoScrollTextScreen = () => (
           The text is rendered with the shared AppText component, so its font follows the app’s text style.
         </AppText>
         <AppText>
-          Pass a Lucide icon component to the icon prop. The icon stays fixed while the text loops beside it.
+          {'Pass a Lucide icon component to the icon prop.\nThe icon stays fixed while the text loops beside it.'}
         </AppText>
         <AppText>
-          AutoScrollText does not pause on touch. Set isStopped from the parent when you need to control the animation.
+          {'AutoScrollText does not pause on touch.\nSet isStopped from the parent when you need to control the animation.'}
         </AppText>
       </View>
     )}
