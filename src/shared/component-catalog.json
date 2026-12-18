@@ -89,5 +89,33 @@
     "href": "/honeycomb-picker",
     "description": "A watch-inspired honeycomb grid for selecting circular items by swiping in any direction.",
     "keywords": ["honeycomb", "picker", "watch", "bubble", "grid", "swipe", "select"]
+  },
+  {
+    "id": "carousel",
+    "name": "Carousel",
+    "href": "/carousel",
+    "description": "A horizontally browsable collection of cards or media with clear controls and position indicators.",
+    "keywords": ["carousel", "slider", "horizontal", "cards", "media", "pagination"]
+  },
+  {
+    "id": "flippable-card",
+    "name": "Flippable Card",
+    "href": "/flippable-card",
+    "description": "A card that flips between front and back faces to reveal additional details or actions.",
+    "keywords": ["flip", "card", "flippable", "front", "back", "animation", "details"]
+  },
+  {
+    "id": "drag-lift-list",
+    "name": "Drag Lift List",
+    "href": "/drag-lift-list",
+    "description": "A reorderable list that visually lifts the selected item while it is being dragged.",
+    "keywords": ["drag", "drop", "reorder", "list", "lift", "gesture", "sortable"]
+  },
+  {
+    "id": "swipeable-card-deck",
+    "name": "Swipeable Card Deck",
+    "href": "/swipeable-card-deck",
+    "description": "A stack of cards users can swipe to browse, dismiss, or make a choice.",
+    "keywords": ["swipe", "card", "deck", "stack", "gesture", "dismiss", "choice"]
   }
 ]
