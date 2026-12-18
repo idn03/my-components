@@ -1,74 +1,83 @@
 import { useState } from 'react';
-import { View } from 'react-native';
-import { ArrowLeftRight, Sparkles } from 'lucide-react-native';
+import { Image, View } from 'react-native';
+import Svg, { Rect } from 'react-native-svg';
 import { AppText, PressableText } from '@/src/shared/components';
 import { FlipableCard } from './FlipableCard';
+
+const QR_PATTERN = [
+  '11111110101',
+  '10000010111',
+  '10111010100',
+  '10111010101',
+  '10111010011',
+  '10000010100',
+  '11111110111',
+  '00000000100',
+  '11010111101',
+  '01101100110',
+  '10110111011',
+];
+
+const QrStyleMark = () => (
+  <Svg width={48} height={48} viewBox="0 0 11 11" accessibilityElementsHidden>
+    {QR_PATTERN.flatMap((row, y) => Array.from(row).flatMap((cell, x) => (
+      cell === '1' ? [<Rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="#000" />] : []
+    )))}
+  </Svg>
+);
 
 export const FlipableCardPreview = () => {
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <View className="gap-4 rounded-[28px] bg-[#f3f0e8] p-5">
+    <View className="gap-4 bg-white p-1">
       <FlipableCard
         flipped={flipped}
         onFlip={setFlipped}
         className="w-full"
-        frontAccessibilityLabel="Studio Pass front. Tap to see membership details."
-        backAccessibilityLabel="Studio Pass details. Tap to return to the front."
+        frontAccessibilityLabel="Newtown business card illustration. Tap to see contact details."
+        backAccessibilityLabel="Takashi Inukai, designer. Tap to see the illustrated front."
         front={(
-          <View className="min-h-[228px] justify-between overflow-hidden rounded-[22px] bg-[#183b32] p-5">
-            <View className="flex-row items-center justify-between">
-              <View className="flex-row items-center gap-2">
-                <Sparkles size={18} color="#e6bd72" />
-                <AppText className="font-nunito-bold text-xs uppercase tracking-[2px] text-[#f7f2e5]">
-                  Fieldnotes studio
-                </AppText>
-              </View>
-              <AppText className="font-nunito-bold text-xs text-[#e6bd72]">NO. 024</AppText>
-            </View>
-            <View className="gap-1">
-              <AppText className="font-nunito-bold text-[32px] leading-9 text-[#f7f2e5]">
-                Studio Pass
-              </AppText>
-              <AppText className="text-sm text-[#c8d5c8]">A little more room to make.</AppText>
-            </View>
-            <View className="flex-row items-center justify-between border-t border-[#547365] pt-3">
-              <AppText className="font-nunito-bold text-xs uppercase tracking-[1.5px] text-[#f7f2e5]">
-                Member since 2024
-              </AppText>
-              <ArrowLeftRight size={18} color="#e6bd72" />
-            </View>
+          <View className="relative h-[228px] overflow-hidden rounded-[9px] border border-black bg-white">
+            <AppText className="absolute left-3 top-4 font-nunito-bold text-[10px] leading-[13px] tracking-[2px] text-black">
+              {'N\nE\nW\nT\nO\nW\nN'}
+            </AppText>
+            <Image
+              source={require('../assets/portrait.jpg')}
+              resizeMode="contain"
+              accessible={false}
+              pointerEvents="none"
+              className="absolute bottom-0 right-4 h-[228px] w-[190px]"
+            />
           </View>
         )}
         back={(
-          <View className="min-h-[228px] justify-between overflow-hidden rounded-[22px] bg-[#e6bd72] p-5">
-            <View className="flex-row items-center justify-between">
-              <AppText className="font-nunito-bold text-xs uppercase tracking-[2px] text-[#183b32]">
-                Your membership
+          <View className="min-h-[228px] justify-between rounded-[9px] border border-black bg-white px-5 py-4">
+            <View className="flex-row items-start justify-between">
+              <AppText className="font-nunito-bold text-[10px] leading-[13px] tracking-[2px] text-black">
+                {'N\nE\nW\nT\nO\nW\nN'}
               </AppText>
-              <Sparkles size={18} color="#183b32" />
+              <AppText className="pt-1 text-[11px] text-black">https://newtown.tokyo</AppText>
             </View>
-            <View className="gap-3">
-              <View className="flex-row items-end justify-between border-b border-[#bb9857] pb-2">
-                <AppText className="text-sm text-[#315348]">Open studio visits</AppText>
-                <AppText className="font-nunito-bold text-xl text-[#183b32]">04 / mo</AppText>
-              </View>
-              <View className="flex-row items-end justify-between">
-                <AppText className="text-sm text-[#315348]">Guest passes</AppText>
-                <AppText className="font-nunito-bold text-xl text-[#183b32]">02 left</AppText>
-              </View>
-            </View>
-            <AppText className="font-nunito-bold text-xs uppercase tracking-[1.5px] text-[#315348]">
-              Tap again to return
+            <AppText className="self-center font-nunito-bold text-[23px] text-black">
+              Takashi Inukai
             </AppText>
+            <View className="flex-row items-end justify-between">
+              <AppText className="text-[11px] leading-[16px] text-black">
+                {'Takashi Inukai\nDesigner\nsample@mail.sample'}
+              </AppText>
+              <View className="border border-black bg-white p-[2px]">
+                <QrStyleMark />
+              </View>
+            </View>
           </View>
         )}
       />
       <PressableText
         onPress={() => setFlipped((value) => !value)}
-        className="self-center font-nunito-bold text-[#183b32]"
+        className="self-center font-nunito-bold text-black"
       >
-        {flipped ? 'Show the front' : 'Flip the card'}
+        {flipped ? 'Show illustrated side' : 'View contact side'}
       </PressableText>
     </View>
   );
