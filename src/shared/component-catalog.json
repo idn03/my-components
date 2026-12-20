@@ -117,5 +117,12 @@
     "href": "/swipeable-card-deck",
     "description": "A stack of cards users can swipe to browse, dismiss, or make a choice.",
     "keywords": ["swipe", "card", "deck", "stack", "gesture", "dismiss", "choice"]
+  },
+  {
+    "id": "theme-switch",
+    "name": "Theme Switch",
+    "href": "/theme-switch",
+    "description": "A switch for changing between light and dark appearance with a clear visual indication of the active theme.",
+    "keywords": ["theme", "switch", "dark mode", "light mode", "appearance", "toggle"]
   }
 ]

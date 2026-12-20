@@ -17,3 +17,8 @@ The Component List screen is a catalog of reusable UI components in the app. Use
 - **Ring Chart** — A circular health overview made of colorful icon segments arranged around a central score.
 - **Scrolling Number** — A number that animates with a vertical scrolling effect as it appears.
 - **Honeycomb Picker** — A watch-inspired honeycomb grid for selecting circular items by swiping in any direction.
+- **Carousel** — A horizontally browsable collection of cards or media with clear controls and position indicators.
+- **Flippable Card** — A card that flips between front and back faces to reveal additional details or actions.
+- **Drag Lift List** — A reorderable list that visually lifts the selected item while it is being dragged.
+- **Swipeable Card Deck** — A stack of cards users can swipe to browse, dismiss, or make a choice.
+- **Theme Switch** — A switch for changing between light and dark appearance with a clear visual indication of the active theme.
