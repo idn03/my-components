@@ -12,7 +12,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
 
 concurrency:
@@ -25,7 +25,7 @@ jobs:
     steps:
       - name: Check out workflow script
         uses: actions/checkout@v4
-      - name: Create PR for today's branch when needed
+      - name: Create daily PR and commit changelog
         uses: actions/github-script@v7
         env:
           REQUESTED_DATE: ${{ inputs.date }}

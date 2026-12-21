@@ -56,6 +56,15 @@ Before finishing:
 If there are no changes that day, do not create an empty commit or pull
 request.
 
+At 22:00 Vietnam time, the daily patch notes workflow creates the PR if needed
+and commits a dated entry to `CHANGELOG.md` on the same branch. It also handles
+an existing open PR. Review its `## Patch notes` section for user-facing wording;
+use `### Fixed`, `### Added`, `### Changed`, and `### Compatibility` as appropriate.
+After editing the description, manually rerun the workflow with that day's date
+to refresh the changelog entry. Pull the bot's commit before making further local
+commits. Before tagging a release, consolidate the relevant daily entries under
+`## [X.Y.Z] - YYYY-MM-DD`.
+
 ## Starting a new day with an open pull request
 
 Start the new day's branch from the latest `origin/main`. Keep the new day's

@@ -1,3 +1,5 @@
+const updatePullRequestChangelog = require('./update-changelog.cjs');
+
 function vietnamDate(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Ho_Chi_Minh',
@@ -64,8 +66,13 @@ module.exports = async function createDailyPatchNotes({ github, context, core },
   const { data: existing } = await github.rest.pulls.list({
     ...repo, state: 'all', base: 'main', head: `${repo.owner}:${branch}`, per_page: 100,
   });
-  if (existing.some(pr => pr.state === 'open' || pr.merged_at)) {
-    core.info(`A PR for ${branch} is already open or merged; skipping.`);
+  if (existing.some(pr => pr.merged_at)) {
+    core.info(`A PR for ${branch} is already merged; skipping.`);
+    return;
+  }
+  const open = existing.find(pr => pr.state === 'open');
+  if (open) {
+    await updatePullRequestChangelog({ github, context, core }, open, date);
     return;
   }
 
@@ -82,6 +89,7 @@ module.exports = async function createDailyPatchNotes({ github, context, core },
     body: patchNotes(comparison.commits),
   });
   core.info(`Created ${pr.html_url}`);
+  await updatePullRequestChangelog({ github, context, core }, pr, date);
 };
 
 module.exports.vietnamDate = vietnamDate;
