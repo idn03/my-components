@@ -49,7 +49,7 @@ Repository changes use one dated branch per workday. See the [daily Git workflow
 
 ### Changelog
 
-Notable user-facing changes are recorded in [CHANGELOG.md](CHANGELOG.md), including additions, fixes, and compatibility notes. Before creating a release tag, add a dated version section using `## [X.Y.Z] - YYYY-MM-DD`.
+Notable user-facing changes are recorded in [CHANGELOG.md](CHANGELOG.md), including additions, fixes, and compatibility notes.
 
 ## Daily recommendations
 
