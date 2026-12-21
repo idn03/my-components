@@ -47,13 +47,9 @@ Have a React Native component you think others would find useful? You’re invit
 
 Repository changes use one dated branch per workday. See the [daily Git workflow](docs/git-workflow.md) and [GitHub ruleset setup](docs/github-ruleset-setup.md).
 
-### Daily patch notes PR
+### Changelog
 
-At 22:00 Vietnam time, the [daily patch notes workflow](.github/workflows/daily-patch-notes.yml) looks for a pushed branch named like `17th-december-2026`. If that branch has changes against `main` and no open or merged PR, it creates a PR titled `Patch Notes 17th December 2026`. The `## Patch notes` section lists the branch's commit subjects. After creating the PR, the GitHub bot adds a separate commit to that PR's branch updating [CHANGELOG.md](CHANGELOG.md) with a dated entry from its patch notes.
-
-The workflow can also be run manually with an optional `YYYY-MM-DD` Vietnam date. For an existing open PR, it updates that day's changelog entry from the current PR description without creating a duplicate PR or entry. An unchanged entry creates no commit; merged PRs are skipped. Edit the PR's patch notes to describe user-facing changes clearly, using `### Fixed`, `### Added`, `### Changed`, or `### Compatibility` as needed, then rerun the workflow to refresh the changelog. Compatibility notes are included only when supplied in the PR. Before creating a release tag, add a version section using `## [X.Y.Z] - YYYY-MM-DD` and consolidate the relevant daily entries.
-
-Scheduled workflows run from `main`, so this automation starts after the workflow is merged there. GitHub may delay scheduled runs.
+Notable user-facing changes are recorded in [CHANGELOG.md](CHANGELOG.md), including additions, fixes, and compatibility notes. Before creating a release tag, add a dated version section using `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## Daily recommendations
 
